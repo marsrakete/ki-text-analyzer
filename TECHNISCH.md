@@ -2,11 +2,7 @@
 
 Diese Dokumentation beschreibt den lokalen Start, die Auslieferung, Architektur, Entwicklung, Prüfungen und technischen Grenzen. Die Übersicht über Funktionen und Nutzung steht im [README](README.md).
 
-## Historischer RAID-Vergleich
-
-Die Ergebnisse des begrenzten Vergleichs älterer deutscher Nachrichtentexte bleiben unter `reports/raid/` dokumentiert. Die RAID-Rohtexte, lokalen Datenproben und das Auswertungsskript wurden auf Wunsch entfernt. Der Vergleich ist damit kein aktiver Prüfstand mehr und belegt keine Erkennung aktueller Gemini-Texte.
-
-Die historischen Baseline- und Prüfberichte, textfreien Einzelwerte und Auswahlmetadaten bleiben erhalten. Die übernommene Gewichtsanpassung ist in [UNABHAENGIGE_PRUEFUNG.md](reports/raid/UNABHAENGIGE_PRUEFUNG.md) dokumentiert; `implementation-check.json` hält den damaligen Abgleich mit den 1.500 Kandidatenwerten fest. Die regulären Anwendungstests verwenden keine RAID-Texte.
+Die gemeinsame Bedienungsanleitung für Testtexte steht in [TESTSAMMLUNGEN.md](TESTSAMMLUNGEN.md): Skriptpfade, Konfiguration, Startbefehle, Ergebnisablage und der Ablauf von der Auswertung bis zu einer geprüften Änderung der Textanalyse.
 
 ## Starten
 
@@ -106,7 +102,9 @@ Die [dokumentierte Prüfung vom 13.10.2026](GEMMA_LICENSE_REVIEW.md) bestätigt 
 
 ## Verhalten und fachliche Grenzen
 
-Die bisherigen Metriken, Gewichte und Schwellen sind durch Vergleichsfixtures geschützt. Nach der [unabhängigen RAID-Prüfung](reports/raid/UNABHAENGIGE_PRUEFUNG.md) wurde ausschließlich der Beitrag wiederholter Drei-Wort-Folgen von +8 auf +3 reduziert. Auslöseschwelle, übrige Gewichte und Teilbewertungen bleiben unverändert. Die Originalfixtures bleiben erhalten; `tests/fixtures/analysis-scoring-v2.json` dokumentiert die gezielten Score-Änderungen. Korrigiert wurden zuvor der fehlende `reasons`-Rückgabewert und die SynthID-Kontexthistorie, die entsprechend der Referenz mit Null-Hashes beginnt. Sichere Ganzzahlen und Parameterbereiche werden geprüft. Mobile Tabellen können lange Begriffe umbrechen.
+Die bisherigen Metriken, Gewichte und Schwellen sind durch Vergleichsfixtures geschützt. Der Beitrag wiederholter Drei-Wort-Folgen wurde von +8 auf +3 reduziert. Seit dem 19.10.2026 entfallen außerdem zwei direkte Aufschläge: zwei Punkte für eine Vier-Zeichen-Wiederholungsrate über 0,2 bei mindestens 150 Wörtern und vier Punkte für fehlende Frage-/Ausrufezeichen bei mehr als 180 Wörtern. Beide Merkmale bleiben in den Detailwerten und ihren beschreibenden Teilbewertungen erhalten. Übrige Gewichte, Auslöseschwellen und Teilbewertungen bleiben unverändert. Das beseitigt verbreitete Aufschläge bei sachlichen Texten, belegt aber keine höhere Erkennungsgenauigkeit.
+
+Die [erste Prüfung](reports/scoring-20261019/BEWERTUNG.md) und der [anschließende Interpunktionsvergleich](reports/scoring-interpunct-20261019/BEWERTUNG.md) dokumentieren die Vorher-/Nachher-Werte und die Einschränkungen der vorhandenen Stichproben. Originalfixtures sowie die v2-/v3-Fixtures bleiben als Historie erhalten; `tests/fixtures/analysis-scoring-v4.json` enthält die aktuellen erwarteten Score-Werte. Korrigiert wurden zuvor der fehlende `reasons`-Rückgabewert und die SynthID-Kontexthistorie, die entsprechend der Referenz mit Null-Hashes beginnt. Sichere Ganzzahlen und Parameterbereiche werden geprüft. Mobile Tabellen können lange Begriffe umbrechen.
 
 Der heuristische Score ist weder Herkunftsnachweis noch Wahrscheinlichkeit für KI-Autorenschaft. Die bisherigen Grenzen und Signalgruppen bleiben erhalten; die Anzeige „Aussagekraft“ ist weiterhin eine heuristische Eingabeabdeckung und keine kalibrierte Messunsicherheit.
 
@@ -121,3 +119,17 @@ Die Referenzfixtures beziehen sich auf [google-deepmind/synthid-text, Commit a6e
 Die erzeugten Fixtures liegen unter `tests/fixtures/`, die festgehaltenen upstream-Dateien unter `tests/reference/upstream/`. Zur optionalen Neuerzeugung dient `scripts/generate-reference.py` mit NumPy, `sentencepiece==0.2.2` und `tiktoken==0.14.0`; tiktoken kann beim ersten Lauf sein Referenzvokabular aus dem Netz laden. Die regulären npm-Tests benötigen weder Python noch diese Downloads.
 
 Der ursprüngliche HTML-Stand wurde vor der Umsetzung unter `backups/index.original.html` gesichert. Dieser lokale Sicherungsordner gehört nicht zu Git oder zur Auslieferung.
+
+### Automatische SynthID-Prüfungen
+
+Jede Textanalyse lädt beide lokalen Tokenizer bei Bedarf und prüft GPT‑2 sowie Gemma mit den aktuellen Referenzparametern. Beide Befunde erscheinen in der Gesamtinterpretation und in einer Vergleichstabelle; die Auswahl steuert die technische Detailansicht. Fehler eines Adapters verhindern die andere Prüfung und die Stilometrie nicht. Manuelle Token-IDs und die Positivdemo bleiben auf den separaten Referenztest beschränkt. Wegen öffentlicher Beispielschlüssel und fehlender Kalibrierung erhalten SynthID-Befunde keine numerische Gewichtung im sprachlichen Score. Es gibt keinen manuellen Vorbereitungsbutton mehr.
+
+### Aktuelle Nachrichten als Testtexte
+
+Der PowerShell-Einstieg `collect-news-tests.ps1` orchestriert die Module unter `scripts/news-tests/`. Feeds, Selektoren und Auftrag stehen in `config/news-tests.config.json`. Ablauf, Bedienung und Grenzen sind separat in [TESTTEXTE.md](TESTTEXTE.md) dokumentiert. Die private Sammlung liegt ausschließlich unter `.tools/news-tests/runs/` und wird nicht ausgeliefert oder eingecheckt.
+
+Der separate Einstieg `report-news-tests.ps1 -RunName <Name>` erstellt nach der Analyse einen lokalen Ergebnisbericht. Reine Aggregation (`scripts/news-tests/report.js`), Ein-/Ausgabe (`report-cli.js`), Beschriftungen und Markdown-Vorlage sind getrennt. Er verwendet aktuelle Prüfstatuswerte aus den Artikeldateien und verändert die Sammlung nicht. Details stehen in [TESTTEXTE.md](TESTTEXTE.md).
+
+### Frei erzeugte KI-Testtexte
+
+`collect-prompt-tests.ps1 -RunName <Name>` erzeugt über dieselben Chatadapter zehn feste Schreibaufgaben bei beiden Anbietern. Aufgaben und Texte bleiben in einer separaten Sammlung unter `.tools/prompt-tests/runs/`. Datenverträge und Qualitätsprüfung liegen in `scripts/prompt-tests/collection.js`, der Bericht in `report.js` mit eigener Markdown-Vorlage. Die Sammlung enthält keine menschlichen Originale und bildet deshalb keine gepaarten Herkunftsvergleiche. Bedienung, Wiederaufnahme, Import, Wortgrenzen und Aussagekraft stehen in [PROMPTTESTS.md](PROMPTTESTS.md).

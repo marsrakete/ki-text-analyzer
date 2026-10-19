@@ -1,0 +1,81 @@
+{
+  "title": "Auswertung der Nachrichtentests",
+  "status": { "accepted": "geprüft", "unreviewed": "ungeprüft" },
+  "empty": "Keine passenden, vollständig analysierten Vergleiche vorhanden.",
+  "unknown": "unbekannt",
+  "consoleColumns": [
+    "Anbieter",
+    "Status",
+    "Stand",
+    "Paare",
+    "Original Ø",
+    "KI Ø",
+    "Delta Ø",
+    "KI höher %"
+  ],
+  "coverageColumns": ["Merkmal", "Anzahl"],
+  "coverageLabels": {
+    "articles": "Registrierte Originalartikel",
+    "loadedArticles": "Lesbare Artikeldateien",
+    "analyzedOriginals": "Originale mit auswertbarer Analyse",
+    "expectedProviderCells": "Erwartete Kombinationen aus Artikel und Anbieter",
+    "capturedCells": "Kombinationen mit gespeicherter Antwort",
+    "acceptedCells": "Davon geprüft",
+    "unreviewedCells": "Davon ungeprüft",
+    "pendingCells": "Offen oder Artikeldatei nicht lesbar",
+    "failedCells": "Ohne Antwort, letzter Versuch fehlgeschlagen",
+    "skippedCells": "Ohne Antwort, letzter Versuch übersprungen",
+    "attempts": "Gespeicherte Antwortversuche einschließlich Historie",
+    "duplicateAnswerCells": "Kombinationen mit mehreren übernommenen Antworten",
+    "analyzablePairs": "Vollständig analysierte Paare vor Statusfilter",
+    "includedPairs": "Vergleiche in diesem Bericht",
+    "excludedByReviewFilter": "Durch Statusfilter ausgeschlossen"
+  },
+  "rangeColumns": [
+    "Anbieter",
+    "Status",
+    "Stand",
+    "Original Min–Max",
+    "KI Min–Max",
+    "Gemeinsamer Wertebereich",
+    "KI höher / gleich / niedriger",
+    "Delta Median"
+  ],
+  "lengthColumns": [
+    "Anbieter",
+    "Status",
+    "Stand",
+    "Original Wörter Ø",
+    "KI Wörter Ø",
+    "Wortverhältnis Ø",
+    "Korrelation Verhältnis / Delta"
+  ],
+  "exampleColumns": [
+    "Quelle",
+    "Anbieter",
+    "Status",
+    "Artikel",
+    "Original",
+    "KI",
+    "Delta"
+  ],
+  "modelColumns": [
+    "Anbieter",
+    "Status",
+    "Stand",
+    "Sichtbare Modellbezeichnungen"
+  ],
+  "issueColumns": ["Hinweis", "Anzahl"],
+  "issueLabels": {
+    "invalid_attempt": "Antwortversuch mit ungültigem Anbieter, Status oder fehlendem Text",
+    "unreadable_article": "Artikeldatei fehlt, ist beschädigt oder unvollständig",
+    "duplicate_answers": "Mehrere Antworten: nur die zuletzt gespeicherte übernommene Antwort zählt",
+    "missing_analysis": "Original oder übernommene Antwort hat keine gültige Analyse",
+    "version_mismatch": "Rechenstände innerhalb eines Paares verschieden: Vergleich ausgeschlossen",
+    "unknown_version": "Rechenstand nicht dokumentiert: Vergleich separat als unbekannt geführt"
+  },
+  "noOverlap": "keiner",
+  "noIssues": "Keine strukturellen Datenprobleme festgestellt.",
+  "reportSaved": "Berichte gespeichert:",
+  "sourceNotice": "Grundlage sind die aktuellen Artikeldateien mit ihren gespeicherten Analysen und Prüfstatuswerten, nicht eine möglicherweise ältere summary.json. Texte werden weder neu erzeugt noch neu analysiert."
+}

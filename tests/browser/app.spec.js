@@ -190,7 +190,9 @@ test("social metadata, favicon and mobile icons are static, served correctly and
 async function example(page) {
   await page.locator("#sampleBtn").click();
   await page.locator("#analyzeBtn").click();
-  await expect(page.locator("#metrics .metric")).toHaveCount(8);
+  await expect(page.locator("#metrics .metric")).toHaveCount(8, {
+    timeout: 40000,
+  });
   await expect(page.locator("#analyzeBtn")).toBeEnabled();
 }
 test("initialization, full example, Unicode, scores and clearing" /** Verify the behavior described by this test case.
@@ -208,6 +210,10 @@ test("initialization, full example, Unicode, scores and clearing" /** Verify the
   await page.locator("#analyzeBtn").click();
   await expect(page.locator("#analysisMessage")).toContainText("Bitte zuerst");
   await example(page);
+  await expect(page.locator("#prepareTokenizerBtn")).toHaveCount(0);
+  await expect(page.locator("#synthChecks tr")).toHaveCount(2);
+  await expect(page.locator("#analysisMeaning")).toContainText("GPT‑2: z");
+  await expect(page.locator("#analysisMeaning")).toContainText("Gemma: z");
   await expect(page.locator("#analysisMeaning")).toContainText(
     "keine Wahrscheinlichkeit",
   );
@@ -242,6 +248,48 @@ test("initialization, full example, Unicode, scores and clearing" /** Verify the
   ).toBeVisible();
   await expect(page.getByRole("region", { name: "Datenschutz" })).toBeVisible();
 });
+test("overall score excludes generic character-repetition and punctuation penalties" /** Verify real analysis and the rendered breakdown against the v4 regression fixture.
+ * @param {object} context Playwright page fixture.
+ * @returns {Promise<void>} Confirms unchanged metric visibility and absence of the removed contribution. */, async ({
+  page,
+}) => {
+  const fixtures = JSON.parse(
+    await readFile("tests/fixtures/analysis.json", "utf8"),
+  );
+  const expected = JSON.parse(
+    await readFile("tests/fixtures/analysis-scoring-v4.json", "utf8"),
+  );
+  let index = -1;
+  for (const [candidate, fixture] of fixtures.entries()) {
+    if (
+      fixture.result.ws.length >= 150 &&
+      fixture.result.char4Repeat > 0.2 &&
+      expected[candidate].score < 95
+    ) {
+      index = candidate;
+      break;
+    }
+  }
+  expect(index).toBeGreaterThanOrEqual(0);
+  await page.locator("#input").fill(fixtures[index].text);
+  await page.locator("#analyzeBtn").click();
+  await expect(page.locator("#analyzeBtn")).toBeEnabled();
+  await expect(page.locator("#scoreText")).toHaveText(
+    expected[index].score + " / 100",
+  );
+  await expect(page.locator("#scoreBreakdown")).not.toContainText(
+    "Erhöhte Zeichenfolgen-Wiederholung",
+  );
+  await expect(page.locator("#scoreBreakdown")).not.toContainText(
+    "Sehr glatte Interpunktion",
+  );
+  await expect(page.locator("#reasons")).not.toContainText(
+    "ohne Fragen oder Ausrufe",
+  );
+  await expect(page.locator("#synthChecks tr")).toHaveCount(2);
+  await expect(page.locator("#advancedRows")).toContainText("Zeichen");
+});
+
 test("both local tokenizers match independent fixtures with empty cache and external network blocked" /** Verify the behavior described by this test case.
  * @param {*} config1 Input supplied by the enclosing API.
  * @returns {*} Operation result or undefined for a side effect. */, async ({
@@ -261,7 +309,7 @@ test("both local tokenizers match independent fixtures with empty cache and exte
   await example(page);
   for (const name of ["gpt2", "gemma"]) {
     await page.locator("#synthTokenizerChoice").selectOption(name);
-    await page.locator("#prepareTokenizerBtn").click();
+    await page.locator("#synthAnalyzeBtn").click();
     await expect(page.locator("#synthPrereq")).toHaveClass("calloutGood", {
       timeout: 40000,
     });
@@ -377,7 +425,7 @@ test("Gemma survives reload with its model cached and recovers from local asset 
  * @returns {*} Operation result or undefined for a side effect. */, async ({
   page,
 }) => {
-  await example(page);
+  await page.locator("#sampleBtn").click();
   await page.route(
     "**/assets/tokenizers/gemma.model",
     /** Respond to the controlled browser request for this test.
@@ -389,17 +437,21 @@ test("Gemma survives reload with its model cached and recovers from local asset 
         body: "Missing model",
       }),
   );
-  await page.locator("#prepareTokenizerBtn").click();
+  await page.locator("#analyzeBtn").click();
   await expect(page.locator("#synthPrereq")).toHaveClass("calloutWarn");
-  await expect(page.locator("#tokenizerStatus")).toContainText("404");
-  await expect(page.locator("#prepareTokenizerBtn")).toBeEnabled();
-  await page.unroute("**/assets/tokenizers/gemma.model");
-  await page.locator("#prepareTokenizerBtn").click();
-  await expect(page.locator("#synthPrereq")).toHaveClass("calloutGood", {
+  await expect(page.locator("#synthChecks")).toContainText("404", {
     timeout: 40000,
   });
+  await expect(page.locator("#analyzeBtn")).toBeEnabled();
+  await page.unroute("**/assets/tokenizers/gemma.model");
+  await page.locator("#analyzeBtn").click();
+  await expect(page.locator("#tokenizerStatus")).toHaveText(
+    "GPT‑2 und Gemma wurden automatisch geprüft.",
+    { timeout: 40000 },
+  );
+  await expect(page.locator("#analyzeBtn")).toBeEnabled();
   await page.reload();
-  await example(page);
+  await page.locator("#sampleBtn").click();
   await page.route(
     "**/assets/tokenizers/gemma.model",
     /** Respond to the controlled browser request for this test.
@@ -411,12 +463,13 @@ test("Gemma survives reload with its model cached and recovers from local asset 
         body: "Model must come from cache",
       }),
   );
-  await page.locator("#prepareTokenizerBtn").click();
+  await page.locator("#analyzeBtn").click();
   await expect(page.locator("#synthPrereq")).toHaveClass("calloutGood", {
     timeout: 40000,
   });
-  await expect(page.locator("#tokenizerStatus")).toContainText(
-    "aus Browser-Cache",
+  await expect(page.locator("#tokenizerStatus")).toHaveText(
+    "GPT‑2 und Gemma wurden automatisch geprüft.",
+    { timeout: 40000 },
   );
 });
 for (const width of [390, 768, 1280]) {
@@ -432,6 +485,19 @@ for (const width of [390, 768, 1280]) {
       });
       await example(page);
       await expect(page.locator("#analysisMeaning")).toBeVisible();
+      await expect(page.locator("#synthChecks tr")).toHaveCount(2);
+      const comparison = page.getByRole("table", {
+        name: "Automatische SynthID-Prüfungen",
+      });
+      const box = await comparison.boundingBox();
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+      await comparison.screenshot({
+        path: "screenshots/synth-comparison-" + width + ".png",
+      });
+      await page.locator("#analysisMeaning").screenshot({
+        path: "screenshots/automatic-assessment-" + width + ".png",
+      });
       await page.locator("#synthPositiveDemoBtn").click();
       await page.locator("#synthAnalyzeBtn").click();
       await expect(page.locator("#synthMeaning")).toBeVisible();

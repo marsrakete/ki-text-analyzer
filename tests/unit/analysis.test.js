@@ -19,7 +19,7 @@ const baseline = JSON.parse(
   await readFile("tests/fixtures/analysis.json", "utf8"),
 );
 const calibratedScores = JSON.parse(
-  await readFile("tests/fixtures/analysis-scoring-v2.json", "utf8"),
+  await readFile("tests/fixtures/analysis-scoring-v4.json", "utf8"),
 );
 test("original metrics, subscores and confidence remain identical with the validated scoring adjustment" /** Verify preserved metrics and explicitly recorded adjusted scores.
  * @returns {*} Operation result or undefined for a side effect. */, () => {
@@ -63,6 +63,60 @@ test("trigram repetition keeps its exact trigger boundary and contributes only t
     }
   }
 });
+
+test("character repetition never adds an overall-score penalty, including former thresholds" /** Check the removed rule independently of text selection and preserve the descriptive metric.
+ * @returns {void} Verifies short-text boundaries, the previous trigger, score parts and redundancy display. */, () => {
+  const base = collectMetrics("Ein kurzer Beispielsatz. Noch ein Satz.");
+  for (const count of [0, 79, 80, 149, 150, 240]) {
+    const metrics = { ...base, ws: Array(count).fill("wort"), char4Repeat: 0 };
+    const expected = buildScores(metrics);
+    for (const repetition of [0, 0.2, 0.200001, 1]) {
+      assert.deepEqual(
+        buildScores({ ...metrics, char4Repeat: repetition }),
+        expected,
+      );
+    }
+  }
+  assert.notEqual(
+    buildSubscores({ ...base, char4Repeat: 0 }).redundancy,
+    buildSubscores({ ...base, char4Repeat: 0.4 }).redundancy,
+  );
+});
+test("missing questions and exclamations do not penalize the overall score" /** Exercise the previous 180-word boundary and both punctuation types independently of other metrics.
+ * @returns {void} Confirms identical scores, contributions and reasons while preserving descriptive style. */, () => {
+  const base = collectMetrics("Ein Beispielsatz. Noch ein Satz.");
+  for (const count of [0, 79, 80, 149, 150, 180, 181, 240]) {
+    const metrics = {
+      ...base,
+      ws: Array(count).fill("wort"),
+      questionCount: 0,
+      exclamationCount: 0,
+    };
+    const expected = buildScores(metrics);
+    for (const [questionCount, exclamationCount] of [
+      [0, 0],
+      [1, 0],
+      [0, 1],
+      [2, 2],
+    ]) {
+      assert.deepEqual(
+        buildScores({ ...metrics, questionCount, exclamationCount }),
+        expected,
+      );
+    }
+  }
+  const descriptive = {
+    ...base,
+    ws: Array(181).fill("wort"),
+    questionCount: 0,
+    exclamationCount: 0,
+  };
+  assert.equal(
+    buildSubscores(descriptive).style,
+    buildSubscores({ ...descriptive, questionCount: 1 }).style + 5,
+  );
+});
+
 test("analysis contracts reject missing inputs and tolerate empty text" /** Verify the behavior described by this test case.
  * @returns {*} Operation result or undefined for a side effect. */, () => {
   assert.equal(analyze("").score, 50);

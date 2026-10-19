@@ -139,6 +139,33 @@ export function createAnalysisView({ root, templates, messages }) {
     meaning.replaceChildren();
     paragraph(meaning, messages.meaningLabel, messages.analysisMeaning);
     paragraph(meaning, "", messages.confidenceMeaning);
+    for (const check of r.synthChecks || []) {
+      let text = format(messages.synthUnavailable, check.error);
+      if (!check.error) {
+        let level = messages.synthNone;
+        if (check.result.z >= 4) {
+          level = messages.synthStrong;
+        } else if (check.result.z >= 2.5) {
+          level = messages.synthIncreased;
+        } else if (check.result.z >= 1.5) {
+          level = messages.synthLight;
+        }
+        text = format(
+          messages.synthAssessment,
+          messages.tokenizerNames[check.name],
+          check.result.z.toFixed(2),
+          level,
+        );
+      } else {
+        text = messages.tokenizerNames[check.name] + ": " + text;
+      }
+      paragraph(meaning, messages.synthAssessmentLabel, text);
+      meaning.lastElementChild.classList.add("synthAssessment");
+    }
+    if (r.synthChecks) {
+      paragraph(meaning, "", messages.synthAssessmentLimit);
+      meaning.lastElementChild.classList.add("synthAssessment");
+    }
     if (r.ws.length < 80) {
       paragraph(meaning, "", messages.shortTextMeaning);
     }
@@ -413,10 +440,19 @@ export function createAnalysisView({ root, templates, messages }) {
   function error(text) {
     element("analysisMessage").textContent = text;
   }
+  /** Remove reference findings invalidated by edited configuration.
+   * @returns {void} Keeps style results and configuration controls visible. */
+  function invalidateSynth() {
+    for (const paragraph of root.querySelectorAll(".synthAssessment")) {
+      paragraph.remove();
+    }
+    element("analysisMessage").textContent = messages.synthSettingsChanged;
+  }
   return {
     render,
     clear,
     busy,
     error,
+    invalidateSynth,
   };
 }

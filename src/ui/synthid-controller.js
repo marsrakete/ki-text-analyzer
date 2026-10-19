@@ -8,7 +8,7 @@ import { DEFAULT_SYNTH_PARAMETERS } from "../content/synthid-config.js";
 
 /** Connect SynthID controls using injected registry, scorer and view.
  * @param {object} config Input elements, dependencies, content and demo configuration.
- * @returns {object} Prepare, analyze, clear, demo and teardown actions. */
+ * @returns {object} Automatic checks, reference demo, cache clearing and teardown actions. */
 export function createSynthIDController({
   elements,
   registry,
@@ -24,30 +24,65 @@ export function createSynthIDController({
   function invalidate() {
     generation++;
     view.invalidate();
+    view.busy("analyze", false);
   }
-  /** Prepare the selected local tokenizer.
-   * @returns {Promise<void>} Resolves after status or failure rendering. */
-  async function prepare() {
+  /** Run both adapters on source text, independently of manual demo IDs.
+   * @param {string} text Source text to tokenize locally.
+   * @returns {Promise<object[]>} Both named results, including individual failures. */
+  async function analyzeBoth(text) {
     const current = ++generation;
-    const choice = elements.choice.value;
-    view.busy("prepare", true);
-    view.preparing(choice);
+    view.invalidate();
+    view.busy("analyze", true);
+    const checks = [];
     try {
-      const tokenizer = await registry.get(choice);
-      if (generation === current) {
-        view.ready(tokenizer);
+      const keys = parseSynthKeys(elements.keys.value);
+      const ngramLen = Number(elements.ngram.value);
+      const historySize = Number(elements.history.value);
+      validateConfiguration(keys, ngramLen, historySize);
+      if (!text.trim()) {
+        throw new Error(messages.enterText);
       }
+      const addBos = elements.bos.checked;
+      for (const name of ["gpt2", "gemma"]) {
+        try {
+          view.preparing(name);
+          const tokenizer = await registry.get(name);
+          if (current !== generation) {
+            return [];
+          }
+          view.ready(tokenizer);
+          const ids = tokenizer.encode(text, { addBos });
+          const result = await score(ids, keys, ngramLen, historySize);
+          checks.push({ name, result, count: ids.length, keys, ngramLen });
+        } catch (error) {
+          checks.push({ name, error: error.message });
+        }
+        if (current !== generation) {
+          return [];
+        }
+      }
+      view.renderChecks(checks);
+      return checks;
     } catch (error) {
-      if (generation === current) {
-        view.error(format(messages.tokenizerError, error.message));
+      if (current === generation) {
+        view.error(format(messages.synthError, error.message));
       }
+      return [
+        { name: "gpt2", error: error.message },
+        { name: "gemma", error: error.message },
+      ];
     } finally {
-      view.busy("prepare", false);
+      if (current === generation) {
+        view.busy("analyze", false);
+      }
     }
   }
-  /** Score manual IDs or text tokenized with the selected adapter.
+  /** Score manual IDs separately, or automatically run both text adapters.
    * @returns {Promise<void>} Resolves after result or error handling. */
   async function analyze() {
+    if (!elements.tokens.value.trim()) {
+      return analyzeBoth(elements.input.value);
+    }
     const current = ++generation;
     view.invalidate();
     view.busy("analyze", true);
@@ -56,34 +91,8 @@ export function createSynthIDController({
       const ngramLen = Number(elements.ngram.value),
         historySize = Number(elements.history.value);
       validateConfiguration(keys, ngramLen, historySize);
-      let ids = parseManualTokenIds(elements.tokens.value),
-        source = messages.manualSource;
-      if (!ids) {
-        const text = elements.input.value;
-        if (!text.trim()) {
-          throw new Error(messages.enterText);
-        }
-        const choice = elements.choice.value,
-          addBos = elements.bos.checked;
-        view.preparing(choice);
-        const tokenizer = await registry.get(choice);
-        if (generation !== current) {
-          return;
-        }
-        view.ready(tokenizer);
-        ids = tokenizer.encode(text, {
-          addBos,
-        });
-        source = messages.gpt2Source;
-        if (choice === "gemma") {
-          source = messages.gemmaSource;
-          if (addBos) {
-            source += messages.withBos;
-          } else {
-            source += messages.withoutBos;
-          }
-        }
-      }
+      const ids = parseManualTokenIds(elements.tokens.value);
+      const source = messages.manualSource;
       const result = await score(ids, keys, ngramLen, historySize);
       if (current === generation) {
         view.render({
@@ -99,7 +108,9 @@ export function createSynthIDController({
         view.error(format(messages.synthError, error.message));
       }
     } finally {
-      view.busy("analyze", false);
+      if (current === generation) {
+        view.busy("analyze", false);
+      }
     }
   }
   /** Clear local model cache and tokenizer instances.
@@ -138,7 +149,6 @@ export function createSynthIDController({
     view.status(messages.demoCleared);
   }
   const bindings = [
-    [elements.prepare, "click", prepare],
     [elements.analyze, "click", analyze],
     [elements.clearCache, "click", clearCache],
     [elements.demo, "click", demo],
@@ -171,7 +181,7 @@ export function createSynthIDController({
     }
   }
   return {
-    prepare,
+    analyzeBoth,
     analyze,
     clearCache,
     demo,

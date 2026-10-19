@@ -65,39 +65,76 @@ export function createSynthIDView({ root, templates, messages }) {
     element("synthPrereq").textContent = text;
   }
   /** Update button states while a tokenizer or analysis action runs.
-   * @param {string} action prepare, analyze or clear.
+   * @param {string} action Analyze or clear.
    * @param {boolean} active Busy state.
    * @returns {void} Updates action buttons. */
   function busy(action, active) {
     for (const id of [
-      "prepareTokenizerBtn",
       "synthAnalyzeBtn",
       "clearTokenizerCacheBtn",
+      "synthPositiveDemoBtn",
+      "synthClearDemoBtn",
     ]) {
       element(id).disabled = active;
     }
-    let prepareText = messages.prepare,
-      analyzeText = messages.synthAnalyze;
-    if (active && action === "prepare") {
-      prepareText = messages.preparing;
-    }
+    let analyzeText = messages.synthAnalyze;
     if (active && action === "analyze") {
       analyzeText = messages.checking;
     }
-    element("prepareTokenizerBtn").textContent = prepareText;
     element("synthAnalyzeBtn").textContent = analyzeText;
   }
   /** Hide a result invalidated by changed source or configuration.
    * @returns {void} Hides the result panel. */
   function invalidate() {
     element("synthResults").classList.add("hidden");
+    element("synthChecks").replaceChildren();
   }
   /** Reset tokenizer preparation status after clearing cached instances.
    * @returns {void} Updates cache status and preparation notice. */
   function reset() {
+    invalidate();
     status(messages.cacheCleared);
     element("synthPrereq").className = "calloutWarn";
     element("synthPrereq").textContent = messages.cacheNotice;
+  }
+  /** Show both automatic checks and selected technical details.
+   * @param {object[]} checks Named results or errors from both tokenizers.
+   * @returns {void} Updates the comparison and status without hiding successful checks. */
+  function renderChecks(checks) {
+    const rows = [];
+    let hasError = false;
+    let detail;
+    for (const check of checks) {
+      let finding = messages.synthNone;
+      let value = "–";
+      if (check.error) {
+        hasError = true;
+        finding = format(messages.synthUnavailable, check.error);
+      } else {
+        value = check.result.z.toFixed(2);
+        if (check.result.z >= 4) {
+          finding = messages.synthStrong;
+        } else if (check.result.z >= 2.5) {
+          finding = messages.synthIncreased;
+        } else if (check.result.z >= 1.5) {
+          finding = messages.synthLight;
+        }
+        if (!detail || check.name === element("synthTokenizerChoice").value) {
+          detail = check;
+        }
+        finding = format(messages.synthReferenceFinding, finding);
+      }
+      rows.push([messages.tokenizerNames[check.name], value, finding]);
+    }
+    if (detail) {
+      render({ ...detail, source: messages.tokenizerNames[detail.name] });
+    }
+    renderRows(element("synthChecks"), rows, templates);
+    if (hasError) {
+      error(messages.synthPartial);
+    } else {
+      status(messages.synthBothComplete);
+    }
   }
   /** Render a completed SynthID calculation.
    * @param {object} data Score, token count, source and configuration.
@@ -168,6 +205,7 @@ export function createSynthIDView({ root, templates, messages }) {
     error,
     busy,
     render,
+    renderChecks,
     invalidate,
     reset,
   };

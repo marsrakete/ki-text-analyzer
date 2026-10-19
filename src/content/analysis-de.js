@@ -50,11 +50,6 @@ export const analysisContent = {
   text_ein_hoher_anteil_unterschiedlicher_worter_senkt_den_ki_indik:
     "Ein hoher Anteil unterschiedlicher Wörter senkt den KI-Indikator leicht.",
   text_hohe_lexikalische_vielfalt_2: "Hohe lexikalische Vielfalt.",
-  text_sehr_glatte_interpunktion: "Sehr glatte Interpunktion",
-  text_ein_langerer_text_ohne_fragen_oder_ausrufe_wirkt_formaler_un:
-    "Ein längerer Text ohne Fragen oder Ausrufe wirkt formaler und stärker geglättet.",
-  text_langerer_text_ohne_fragen_oder_ausrufe_wirkt_stark_geglattet:
-    "Längerer Text ohne Fragen oder Ausrufe wirkt stark geglättet.",
   text_stark_strukturierter_aufbau: "Stark strukturierter Aufbau",
   text_mehrere_absatze_und_zugleich_viele_ubergangsmarker_ergeben_e:
     "Mehrere Absätze und zugleich viele Übergangsmarker ergeben ein auffällig gleichmäßig strukturiertes Muster.",
@@ -74,9 +69,6 @@ export const analysisContent = {
   text_hoher_funktionswortanteil: "Hoher Funktionswortanteil",
   text_der_text_enthalt_einen_hohen_anteil_haufig_verwendeter_gramm:
     "Der Text enthält einen hohen Anteil häufig verwendeter grammatischer Wörter.",
-  text_erhohte_zeichenfolgen_wiederholung: "Erhöhte Zeichenfolgen-Wiederholung",
-  text_kurze_zeichenfolgen_wiederholen_sich_relativ_haufig:
-    "Kurze Zeichenfolgen wiederholen sich relativ häufig.",
   text_geringere_bigramm_diversitat: "Geringere Bigramm-Diversität",
   text_viele_wortpaare_wiederholen_sich_das_erhoht_die_gemessene_re:
     "Viele Wortpaare wiederholen sich; das erhöht die gemessene Regelmäßigkeit.",

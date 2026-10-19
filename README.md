@@ -16,7 +16,7 @@ Du fügst einen Text ein und erhältst eine Auswertung mit verständlichen Erlä
 - **Unsichtbare Zeichen:** Versteckte oder auffällige Unicode-Zeichen werden gefunden und im Text sichtbar gemacht.
 - **Auffälligkeit sprachlicher Muster:** Ein Score von 0 bis 100 fasst ausgewählte Merkmale als KI-Indikator zusammen. Die Auswertung erklärt, welche Merkmale den Wert erhöhen oder senken.
 - **Aussagekraft:** Die Seite ordnet ein, wie viel Text und wie viele Merkmalsgruppen für die Analyse zur Verfügung stehen.
-- **SynthID-Referenzprüfung:** Eine separate Prüfung sucht nach einem Wasserzeichensignal für die gewählten Einstellungen. Eine Positivdemo zeigt, wie ein passendes Signal aussieht.
+- **SynthID-Referenzprüfung:** Bei jeder Analyse prüfen GPT‑2 und Gemma automatisch auf ein Wasserzeichensignal der öffentlichen Referenzkonfiguration. Eine Positivdemo zeigt, wie ein passendes Signal aussieht.
 
 ## Was du damit machen kannst
 
@@ -46,7 +46,7 @@ Die Ergebnisse eignen sich zur Untersuchung von Textmerkmalen. Für Vorwürfe od
 3. Klicke auf „Analysieren“.
 4. Lies den KI-Indikator zusammen mit den einzelnen Befunden und den Hinweisen zur Aussagekraft.
 
-Die SynthID-Prüfung ist ein zusätzlicher Bereich mit eigenen Einstellungen. Für die normale statistische Auswertung brauchst du ihn nicht.
+Beide SynthID-Prüfungen starten automatisch. Ihre Ergebnisse ergänzen die Interpretation; der sprachliche Score bleibt davon unabhängig. Im SynthID-Bereich findest du Details und eine separate Testdemo.
 
 ## Datenschutz
 

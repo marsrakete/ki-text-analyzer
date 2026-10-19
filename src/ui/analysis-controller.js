@@ -10,6 +10,7 @@ export function createAnalysisController({
   compress,
   sampleText,
   messages,
+  synthid,
 }) {
   let generation = 0;
   /** Analyze the current input after validating its presence.
@@ -26,6 +27,12 @@ export function createAnalysisController({
     try {
       const result = analyzeText(text);
       const compression = await compress(text);
+      if (current !== generation) {
+        return;
+      }
+      if (synthid) {
+        result.synthChecks = await synthid.analyzeBoth(text);
+      }
       if (current === generation && elements.input.value.trim() === text) {
         view.render(text, result, compression);
       }
@@ -62,6 +69,26 @@ export function createAnalysisController({
   elements.clear.addEventListener("click", clear);
   elements.sample.addEventListener("click", sample);
   elements.input.addEventListener("input", invalidate);
+  const configurationBindings = [];
+  /** Discard pending results after reference settings change, keeping controls accessible.
+   * @returns {void} Invalidates the combined assessment without hiding settings. */
+  function invalidateConfiguration() {
+    generation++;
+    view.busy(false);
+    if (view.invalidateSynth) {
+      view.invalidateSynth();
+    }
+  }
+  for (const input of elements.configuration || []) {
+    for (const event of ["input", "change"]) {
+      input.addEventListener(event, invalidateConfiguration);
+      configurationBindings.push([input, event]);
+    }
+  }
+  for (const button of elements.configurationActions || []) {
+    button.addEventListener("click", invalidateConfiguration);
+    configurationBindings.push([button, "click"]);
+  }
   /** Remove event listeners and invalidate pending work.
    * @returns {void} Disconnects the controller. */
   function destroy() {
@@ -70,6 +97,9 @@ export function createAnalysisController({
     elements.clear.removeEventListener("click", clear);
     elements.sample.removeEventListener("click", sample);
     elements.input.removeEventListener("input", invalidate);
+    for (const [input, event] of configurationBindings) {
+      input.removeEventListener(event, invalidateConfiguration);
+    }
   }
   return {
     analyze,

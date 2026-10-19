@@ -10,8 +10,6 @@ export function buildScores(metrics) {
     burstiness,
     lexical,
     paragraphCount,
-    questionCount,
-    exclamationCount,
     transitions,
     phrases,
     triRepeat,
@@ -19,7 +17,6 @@ export function buildScores(metrics) {
     firstWordRepeat,
     startDiversity,
     para,
-    char4Repeat,
     bigramDiversity,
     sentJaccard,
     sentAutocorr,
@@ -149,16 +146,8 @@ export function buildScores(metrics) {
     );
     reasons.push(analysisContent.text_hohe_lexikalische_vielfalt_2);
   }
-  if (questionCount + exclamationCount === 0 && ws.length > 180) {
-    addScore(
-      4,
-      analysisContent.text_sehr_glatte_interpunktion,
-      analysisContent.text_ein_langerer_text_ohne_fragen_oder_ausrufe_wirkt_formaler_un,
-    );
-    reasons.push(
-      analysisContent.text_langerer_text_ohne_fragen_oder_ausrufe_wirkt_stark_geglattet,
-    );
-  }
+  // Missing questions or exclamations describe formal style, not authorship.
+  // They remain in the descriptive style subscore without a direct score penalty.
   if (paragraphCount >= 3 && transitions.length >= 3) {
     addScore(
       4,
@@ -200,13 +189,8 @@ export function buildScores(metrics) {
         analysisContent.text_der_text_enthalt_einen_hohen_anteil_haufig_verwendeter_gramm,
       );
     }
-    if (char4Repeat > 0.2) {
-      addScore(
-        2,
-        analysisContent.text_erhohte_zeichenfolgen_wiederholung,
-        analysisContent.text_kurze_zeichenfolgen_wiederholen_sich_relativ_haufig,
-      );
-    }
+    // Character repetition remains descriptive: ordinary news also triggers it,
+    // so it no longer adds a blanket two points to the overall score.
   }
   if (ws.length >= 150) {
     if (bigramDiversity < 0.88) {

@@ -266,7 +266,6 @@ test("SynthID controller validates before loading and ignores stale score comple
     tokens: "synthTokenIds",
     ngram: "synthNgramLen",
     history: "synthHistorySize",
-    prepare: "prepareTokenizerBtn",
     analyze: "synthAnalyzeBtn",
     clearCache: "clearTokenizerCacheBtn",
     demo: "synthPositiveDemoBtn",
@@ -364,8 +363,179 @@ test("SynthID controller validates before loading and ignores stale score comple
   resolveScore({});
   await fresh;
   assert.equal(renders, 1);
-  await controller.prepare();
+
   await controller.clearCache();
-  assert.equal(loads, 1);
+  assert.equal(loads, 0);
+  controller.destroy();
+});
+
+/** Build SynthID controls from the real document for automatic-analysis tests.
+ * @param {Document} document Test document.
+ * @returns {object} Named controller elements. */
+function synthElements(document) {
+  const ids = {
+    input: "input",
+    choice: "synthTokenizerChoice",
+    bos: "gemmaAddBos",
+    keys: "synthKeys",
+    tokens: "synthTokenIds",
+    ngram: "synthNgramLen",
+    history: "synthHistorySize",
+    analyze: "synthAnalyzeBtn",
+    clearCache: "clearTokenizerCacheBtn",
+    demo: "synthPositiveDemoBtn",
+    clearDemo: "synthClearDemoBtn",
+    sample: "sampleBtn",
+    clearInput: "clearBtn",
+  };
+  const elements = {};
+  for (const [name, id] of Object.entries(ids)) {
+    elements[name] = document.getElementById(id);
+  }
+  elements.keys.value = "1";
+  elements.ngram.value = "5";
+  elements.history.value = "1024";
+  return elements;
+}
+
+test("automatic checks isolate adapter failures, ignore demo IDs and validate configuration", async () => {
+  const config = setup();
+  const elements = synthElements(config.document);
+  elements.tokens.value = "999,999,999,999,999";
+  const calls = [];
+  let failGemma = false;
+  const controller = createSynthIDController({
+    elements,
+    messages,
+    defaults: [1],
+    demoTokens: [999],
+    view: createSynthIDView(config),
+    registry: {
+      async get(name) {
+        calls.push(name);
+        if (failGemma && name === "gemma") {
+          throw new Error("missing model");
+        }
+        return {
+          name,
+          mergeCount: 0,
+          vocabSize: 10,
+          encode(text) {
+            assert.equal(text, "Real source");
+            return [1, 2, 3, 4, 5];
+          },
+        };
+      },
+    },
+    async score(ids) {
+      assert.deepEqual(ids, [1, 2, 3, 4, 5]);
+      return {
+        z: 4,
+        mean: 0.6,
+        weighted: 0.6,
+        valid: 1,
+        totalNgrams: 1,
+        masked: 0,
+        iv: "1",
+      };
+    },
+  });
+  const checks = await controller.analyzeBoth("Real source");
+  assert.deepEqual(calls, ["gpt2", "gemma"]);
+  assert.equal(checks.length, 2);
+  assert.equal(config.root.querySelectorAll("#synthChecks tr").length, 2);
+  const result = analyze("Real source");
+  const originalScore = result.score;
+  result.synthChecks = checks;
+  createAnalysisView(config).render("Real source", result, null);
+  assert.match(
+    config.root.querySelector("#analysisMeaning").textContent,
+    /GPT‑2: z = 4/,
+  );
+  assert.match(
+    config.root.querySelector("#analysisMeaning").textContent,
+    /Gemma: z = 4/,
+  );
+  assert.equal(result.score, originalScore);
+  failGemma = true;
+  const partial = await controller.analyzeBoth("Real source");
+  assert.equal(partial[0].result.z, 4);
+  assert.equal(partial[1].error, "missing model");
+  assert.match(
+    config.root.querySelector("#synthChecks").textContent,
+    /Nicht auswertbar/,
+  );
+  assert.equal(
+    config.root.querySelector("#synthPrereq").className,
+    "calloutWarn",
+  );
+  const loadCount = calls.length;
+  elements.ngram.value = "1";
+  const invalid = await controller.analyzeBoth("Real source");
+  assert.equal(calls.length, loadCount);
+  assert.equal(invalid.length, 2);
+  assert.ok(invalid.every((check) => check.error));
+  elements.ngram.value = "5";
+  const empty = await controller.analyzeBoth("");
+  assert.ok(empty.every((check) => check.error));
+  assert.equal(calls.length, loadCount);
+  controller.destroy();
+});
+
+test("main analysis waits for both findings and discards completion after configuration changes", async () => {
+  const config = setup();
+  const input = config.document.getElementById("input");
+  const ngram = config.document.getElementById("synthNgramLen");
+  let complete;
+  let rendered;
+  const controller = createAnalysisController({
+    elements: {
+      input,
+      analyze: config.document.getElementById("analyzeBtn"),
+      sample: config.document.getElementById("sampleBtn"),
+      clear: config.document.getElementById("clearBtn"),
+      configuration: [ngram],
+    },
+    view: {
+      busy() {},
+      error() {},
+      clear() {},
+      render(text, result) {
+        rendered = result;
+      },
+    },
+    analyzeText: analyze,
+    async compress() {
+      return null;
+    },
+    messages,
+    sampleText: "Real source",
+    synthid: {
+      analyzeBoth() {
+        return new Promise((resolve) => {
+          complete = resolve;
+        });
+      },
+    },
+  });
+  input.value = "Real source";
+  const pending = controller.analyze();
+  await Promise.resolve();
+  assert.equal(rendered, undefined);
+  ngram.dispatchEvent(new config.document.defaultView.Event("input"));
+  complete([
+    { name: "gpt2", error: "unavailable" },
+    { name: "gemma", error: "unavailable" },
+  ]);
+  await pending;
+  assert.equal(rendered, undefined);
+  const fresh = controller.analyze();
+  await Promise.resolve();
+  complete([
+    { name: "gpt2", error: "unavailable" },
+    { name: "gemma", error: "unavailable" },
+  ]);
+  await fresh;
+  assert.equal(rendered.synthChecks.length, 2);
   controller.destroy();
 });

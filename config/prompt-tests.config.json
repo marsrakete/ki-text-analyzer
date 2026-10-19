@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "instruction": "Schreibe auf Deutsch einen eigenständigen Text mit {minWords} bis {maxWords} Wörtern zur folgenden Aufgabe. Gib ausschließlich den fertigen Text zurück, ohne Vorwort, Nachwort oder Markdown. Verwende keine Vorlage und schreibe keinen bestehenden Artikel um.",
+  "minWords": 400,
+  "maxWords": 500,
+  "tasks": [
+    {
+      "id": "geschichte-zugbrief",
+      "genre": "Kurzgeschichte",
+      "title": "Der Brief im Zug",
+      "assignment": "Erzähle eine Kurzgeschichte: Eine Person findet im Zug einen Brief, der an sie selbst adressiert ist. Die Handlung soll einen Anfang, eine Entwicklung und einen Schluss haben."
+    },
+    {
+      "id": "geschichte-cafe",
+      "genre": "Kurzgeschichte",
+      "title": "Das geschlossene Café",
+      "assignment": "Erzähle eine Kurzgeschichte: Vor einem seit Jahren geschlossenen Café liegt eines Morgens ein Schlüssel. Zwei Nachbarn entscheiden sich, gemeinsam herauszufinden, wem er gehört."
+    },
+    {
+      "id": "geschichte-anruf",
+      "genre": "Kurzgeschichte",
+      "title": "Der Anruf von morgen",
+      "assignment": "Erzähle eine Kurzgeschichte: Eine Fahrradkurierin erhält einen Anruf von jemandem, der behauptet, einen Tag in der Zukunft zu leben. Eine kleine alltägliche Entscheidung wird zum Wendepunkt."
+    },
+    {
+      "id": "erfahrung-umzug",
+      "genre": "Erfahrungsbericht",
+      "title": "Ein Umzug mit Hindernissen",
+      "assignment": "Schreibe einen ausdrücklich für diese Aufgabe erfundenen persönlichen Erfahrungsbericht aus der Ich-Perspektive über einen Umzug, bei dem einiges schiefgeht. Beschreibe konkrete Situationen, Gefühle und die Lösung am Ende."
+    },
+    {
+      "id": "erfahrung-ehrenamt",
+      "genre": "Erfahrungsbericht",
+      "title": "Der erste Tag im Repair-Café",
+      "assignment": "Schreibe einen für diese Aufgabe erfundenen persönlichen Erfahrungsbericht aus der Ich-Perspektive über den ersten Tag als ehrenamtliche Hilfe in einem Repair-Café. Erzähle von einer Begegnung, einem Fehler und dem, was die Person daraus mitnimmt."
+    },
+    {
+      "id": "erfahrung-bahnreise",
+      "genre": "Erfahrungsbericht",
+      "title": "Allein unterwegs",
+      "assignment": "Schreibe einen für diese Aufgabe erfundenen persönlichen Erfahrungsbericht aus der Ich-Perspektive über eine erste längere Bahnreise allein. Eine verpasste Verbindung führt zu einer unerwarteten Begegnung. Bleibe bei einer nachvollziehbaren Alltagssituation."
+    },
+    {
+      "id": "erklaerung-kuehlschrank",
+      "genre": "Erklärtext",
+      "title": "Wie ein Kühlschrank kühlt",
+      "assignment": "Erkläre für Erwachsene ohne technische Vorkenntnisse, wie ein Kühlschrank funktioniert. Erläutere den Wärmetransport und den Kreislauf des Kältemittels mit einem verständlichen Alltagsvergleich."
+    },
+    {
+      "id": "erklaerung-stadtbaeume",
+      "genre": "Erklärtext",
+      "title": "Bäume und die Hitze in der Stadt",
+      "assignment": "Erkläre für Erwachsene ohne naturwissenschaftliche Vorkenntnisse, wie Bäume die sommerliche Hitze in einer Stadt beeinflussen. Gehe auf Schatten, Verdunstung und Grenzen ihrer Wirkung ein."
+    },
+    {
+      "id": "stellungnahme-autofrei",
+      "genre": "Stellungnahme",
+      "title": "Autofreie Innenstädte",
+      "assignment": "Diskutiere, ob Innenstädte weitgehend autofrei sein sollten. Berücksichtige unterschiedliche Interessen, nenne Argumente auf beiden Seiten und begründe am Ende eine eigene Position."
+    },
+    {
+      "id": "stellungnahme-handys",
+      "genre": "Stellungnahme",
+      "title": "Smartphones in der Schule",
+      "assignment": "Diskutiere, ob Smartphones während des gesamten Schultags in der Tasche bleiben sollten. Berücksichtige Lernen, soziale Kontakte und praktische Ausnahmen. Begründe am Ende eine eigene Position."
+    }
+  ],
+  "messages": {
+    "collectionName": "Freie Textgenerierung",
+    "saved": "Lokale Promptsammlung:",
+    "prepared": "Schreibaufgaben vorbereitet:",
+    "analyzing": "Lokale Analyse:",
+    "review": "Enter: übernehmen; s: verwerfen; q: Kontrolle beenden. ",
+    "quality": "Prüfhinweise:",
+    "noAnswers": "Noch keine Antworten vorhanden. Zuerst Chats ausführen.",
+    "reportTitle": "Auswertung frei erzeugter KI-Texte",
+    "reportSaved": "Bericht gespeichert:",
+    "empty": "Keine auswertbaren Antworten ohne Prüfhinweise vorhanden.",
+    "unknown": "unbekannt",
+    "noIssues": "Keine automatischen Prüfhinweise. Eine Inhaltskontrolle bleibt erforderlich.",
+    "coverageHeaders": ["Merkmal", "Anzahl"],
+    "modelHeaders": ["Aufgabe", "Anbieter", "Vorher", "Nachher"],
+    "coverageLabels": {
+      "tasks": "Schreibaufgaben",
+      "expected": "Erwartete Antworten",
+      "captured": "Gespeicherte Antworten",
+      "accepted": "Davon geprüft",
+      "unreviewed": "Davon ungeprüft",
+      "pending": "Noch ohne Versuch",
+      "failed": "Letzter Versuch fehlgeschlagen",
+      "skipped": "Letzter Versuch verworfen oder übersprungen",
+      "flagged": "Antworten mit inhaltlichen oder Längenhinweisen",
+      "missingAnalysis": "Antworten ohne passende Analyse",
+      "included": "Antworten in den Wertetabellen"
+    },
+    "headers": [
+      "Anbieter",
+      "Prüfstatus",
+      "Textsorte",
+      "Rechenstand",
+      "Texte",
+      "Punkte Ø",
+      "Median",
+      "Min–Max"
+    ],
+    "issueHeaders": ["Aufgabe", "Anbieter", "Status", "Hinweise"],
+    "status": { "accepted": "geprüft", "unreviewed": "ungeprüft" },
+    "flags": {
+      "refusal": "Mögliche Ablehnung",
+      "too_short": "Weniger als die geforderte Wortzahl",
+      "too_long": "Mehr als die geforderte Wortzahl",
+      "missing_analysis": "Analyse fehlt oder passt nicht zum aktuellen Text"
+    }
+  }
+}

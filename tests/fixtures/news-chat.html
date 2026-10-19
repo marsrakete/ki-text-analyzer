@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lokaler Chat-Adaptertest</title>
+  </head>
+  <body>
+    <button
+      aria-label="Modusauswahl öffnen, derzeit ausgewählt: Testmodell"
+      data-testid="model-switcher-dropdown-button"
+    >
+      Testmodell
+    </button>
+    <textarea
+      id="mobile-composer-prompt"
+      aria-label="Mit ChatGPT chatten"
+    ></textarea>
+    <div
+      contenteditable="true"
+      role="textbox"
+      aria-label="Einen Prompt für Gemini eingeben"
+    ></div>
+    <template id="test-reply">
+      <model-response>
+        <message-content
+          >Dies ist eine ausschließlich lokal erzeugte simulierte Antwort für
+          den Adaptertest. Sie ist lang genug, um das Auslesen, die vollständige
+          Übernahme und die Speicherung der Herkunftsangaben zu prüfen. Hier
+          wird kein realer Nachrichtentext an einen Anbieter
+          übertragen.</message-content
+        >
+        <button aria-label="Kopieren">Kopieren</button>
+      </model-response>
+      <li
+        data-message-role="assistant"
+        data-assistant-content-started
+        data-message-complete
+      >
+        <h4 data-message-attribution>ChatGPT:</h4>
+        <div data-assistant-markdown-root>
+          Dies ist eine ausschließlich lokal erzeugte simulierte Antwort für den
+          Adaptertest. Sie ist lang genug, um das Auslesen, die vollständige
+          Übernahme und die Speicherung der Herkunftsangaben zu prüfen. Hier
+          wird kein realer Nachrichtentext an einen Anbieter übertragen.
+        </div>
+        <div data-assistant-message-actions>
+          <button>Antwort kopieren</button>
+        </div>
+      </li>
+    </template>
+    <script>
+      document.body.dataset.sent = "0";
+      document.addEventListener("click", function rejectTestCookies(event) {
+        if (event.target.hasAttribute("data-test-reject")) {
+          document.getElementById("cookie-consent").remove();
+        }
+      });
+      document.addEventListener("keydown", function submitTestReply(event) {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          document.body.dataset.sent = String(
+            Number(document.body.dataset.sent) + 1,
+          );
+          document.body.append(
+            document.getElementById("test-reply").content.cloneNode(true),
+          );
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -210,22 +210,19 @@
             Einstellungen und Schlüssel lässt sich ein echtes
             Google-Wasserzeichen damit nicht zuverlässig erkennen.
           </p>
-          <h3>Warum muss der Tokenizer vorbereitet werden?</h3>
+          <h3>Beide Prüfungen laufen automatisch</h3>
           <p>
-            Die Prüfung arbeitet mit Zahlen statt mit Wörtern. Der Tokenizer
-            zerlegt den Text in kleine Bausteine und ordnet jedem eine Nummer
-            zu. Erst mit diesen Nummern kann die Prüfung rechnen.
+            Beim Klick auf „Analysieren“ wird dein Text automatisch mit GPT‑2
+            und Gemma geprüft. Die Tokenizer zerlegen ihn in kleine Bausteine
+            und ordnen ihnen Nummern zu. Die Dateien werden beim ersten Einsatz
+            von dieser Website geladen; dein Text bleibt auf deinem Gerät.
           </p>
           <p>
-            Beim Vorbereiten werden die benötigten Dateien geladen. Das passiert
-            erst bei Bedarf, damit die normale Textanalyse sofort nutzbar
-            bleibt. Dein eingegebener Text bleibt auf deinem Gerät.
-          </p>
-          <p>
-            Du kannst „Tokenizer vorbereiten“ anklicken. Wenn du direkt die
-            SynthID-Referenzprüfung startest, wird der gewählte Tokenizer
-            automatisch vorbereitet. Bei direkt eingegebenen Token-IDs ist das
-            nicht erforderlich.
+            Beide Ergebnisse ergänzen die Gesamtinterpretation. Sie verändern
+            den sprachlichen Score nicht, weil die Referenzschlüssel keine
+            zuverlässige Aussage über produktive Gemini-Wasserzeichen erlauben.
+            Manuelle Demo-Token werden ausschließlich im separaten Referenztest
+            geprüft und fließen nicht in die Textbewertung ein.
           </p>
 
           <div id="synthPrereq" class="calloutWarn">
@@ -236,11 +233,11 @@
 
           <div class="synthConfig synth-config-space">
             <div>
-              <label><strong>Aktiver Tokenizer</strong></label>
+              <label><strong>Detailansicht für</strong></label>
               <select
                 id="synthTokenizerChoice"
                 class="tokenizer-select"
-                aria-label="Aktiver Tokenizer"
+                aria-label="Detailansicht für"
               >
                 <option value="gemma">Gemma</option>
                 <option value="gpt2">GPT‑2</option>
@@ -257,15 +254,12 @@
           </div>
 
           <div class="actions">
-            <button class="secondary" id="prepareTokenizerBtn" type="button">
-              Tokenizer vorbereiten
-            </button>
             <button class="secondary" id="clearTokenizerCacheBtn" type="button">
               Tokenizer-Cache löschen
             </button>
           </div>
           <p id="tokenizerStatus" class="small" role="status">
-            Der gewählte Tokenizer wird erst bei Bedarf vorbereitet.
+            Beide Tokenizer werden beim Analysieren automatisch vorbereitet.
           </p>
 
           <details>
@@ -273,8 +267,7 @@
             <p class="small">
               Für Tests kann hier eine bereits mit dem passenden
               Modell-Tokenizer erzeugte Folge von Token-IDs eingefügt werden.
-              Leer lassen, wenn der ausgewählte Tokenizer automatisch verwendet
-              werden soll.
+              Leer lassen, um beide Tokenizer automatisch zu prüfen.
             </p>
             <textarea
               id="synthTokenIds"
@@ -334,6 +327,16 @@
             Generierung keinen seriös garantierten SynthID-Treffer liefern kann.
           </p>
 
+          <table aria-label="Automatische SynthID-Prüfungen">
+            <thead>
+              <tr>
+                <th>Tokenizer</th>
+                <th>z-Wert</th>
+                <th>Referenzbefund</th>
+              </tr>
+            </thead>
+            <tbody id="synthChecks"></tbody>
+          </table>
           <div id="synthResults" class="hidden">
             <div class="synthGrid">
               <div class="synthStatus">

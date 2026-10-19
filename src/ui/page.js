@@ -79,19 +79,6 @@ export function initializePage(document, environment) {
     templates,
     messages,
   });
-  const analysis = createAnalysisController({
-    elements: {
-      input: element("input"),
-      analyze: element("analyzeBtn"),
-      sample: element("sampleBtn"),
-      clear: element("clearBtn"),
-    },
-    view,
-    analyzeText: analyze,
-    compress: gzipRatio,
-    sampleText,
-    messages,
-  });
   const synthView = createSynthIDView({
     root,
     templates,
@@ -106,7 +93,6 @@ export function initializePage(document, environment) {
       tokens: element("synthTokenIds"),
       ngram: element("synthNgramLen"),
       history: element("synthHistorySize"),
-      prepare: element("prepareTokenizerBtn"),
       analyze: element("synthAnalyzeBtn"),
       clearCache: element("clearTokenizerCacheBtn"),
       demo: element("synthPositiveDemoBtn"),
@@ -120,6 +106,31 @@ export function initializePage(document, environment) {
     messages,
     defaults: DEFAULT_SYNTH_KEYS,
     demoTokens: SYNTHID_POSITIVE_DEMO_TOKENS,
+  });
+  const analysis = createAnalysisController({
+    elements: {
+      input: element("input"),
+      analyze: element("analyzeBtn"),
+      sample: element("sampleBtn"),
+      clear: element("clearBtn"),
+      configuration: [
+        element("synthTokenizerChoice"),
+        element("gemmaAddBos"),
+        element("synthKeys"),
+        element("synthNgramLen"),
+        element("synthHistorySize"),
+      ],
+      configurationActions: [
+        element("synthPositiveDemoBtn"),
+        element("clearTokenizerCacheBtn"),
+      ],
+    },
+    view,
+    analyzeText: analyze,
+    compress: gzipRatio,
+    sampleText,
+    messages,
+    synthid,
   });
   return {
     analysis,

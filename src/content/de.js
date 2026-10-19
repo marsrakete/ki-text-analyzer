@@ -1,4 +1,15 @@
 export const messages = {
+  synthReferenceFinding: "{0} Signal",
+  synthSettingsChanged:
+    "SynthID-Einstellungen geändert. Für eine aktualisierte Gesamtinterpretation erneut „Analysieren“ starten.",
+  synthBothComplete: "GPT‑2 und Gemma wurden automatisch geprüft.",
+  synthPartial:
+    "Nicht alle SynthID-Tests konnten ausgewertet werden. Details stehen in der Übersicht.",
+  synthUnavailable: "Nicht auswertbar: {0}",
+  synthAssessmentLabel: "Automatische SynthID-Referenzprüfung:",
+  synthAssessment: "{0}: z = {1} – {2} Referenzsignal.",
+  synthAssessmentLimit:
+    "Diese Zusatzbefunde fließen in die Interpretation ein. Wegen der öffentlichen Beispielschlüssel und unkalibrierten Schwellen verändern sie den sprachlichen Score nicht. Ein unauffälliger oder nicht auswertbarer Test schließt KI-Autorenschaft nicht aus.",
   tokenizerNames: {
     gpt2: "GPT‑2",
     gemma: "Gemma",
@@ -9,8 +20,6 @@ export const messages = {
   analyze: "Analysieren",
   enterText: "Bitte zuerst einen Text eingeben.",
   analysisError: "Die Analyse konnte nicht abgeschlossen werden: {0}",
-  prepare: "Tokenizer vorbereiten",
-  preparing: "wird vorbereitet …",
   tokenizerPreparing: "{0} wird vorbereitet …",
   tokenizerReady: "{0} bereit · {1} Token · {2} · {3}",
   bpe: "BPE, {0} Merges",
@@ -22,12 +31,12 @@ export const messages = {
   tokenizerError: "Tokenizer konnte nicht geladen werden: {0}",
   cacheCleared: "Tokenizer-Cache gelöscht.",
   cacheNotice:
-    "Der gewählte Tokenizer wird beim nächsten Einsatz erneut vorbereitet.",
+    "Beide Tokenizer werden beim nächsten Einsatz automatisch vorbereitet.",
   cacheError: "Tokenizer-Cache konnte nicht gelöscht werden: {0}",
   demoLoaded:
     "SynthID-Positivdemo geladen: direkte Token-IDs; kein Tokenizer erforderlich.",
   demoCleared:
-    "Demo-Token entfernt. Für Textanalyse wird wieder der gewählte Tokenizer verwendet.",
+    "Demo-Token entfernt. Für Textanalyse werden wieder beide Tokenizer verwendet.",
   checking: "prüft …",
   synthAnalyze: "SynthID-Referenzprüfung",
   synthError: "SynthID-Referenzprüfung: {0}",
