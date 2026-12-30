@@ -1,3 +1,4 @@
+import { basisSummary, scorePath, genreNotes } from "./basis.js";
 import { renderForensics } from "./forensics.js";
 import { renderPassages } from "./passage-view.js";
 import { cloneTemplate, renderRows } from "../shared/dom.js";
@@ -127,7 +128,28 @@ export function createAnalysisView({ root, templates, messages }) {
     element("confidenceSignals").textContent = format(
       messages.signals,
       confidence.groups,
+      confidence.checks.length,
     );
+    element("traceCount").textContent = String(r.uni.length);
+    element("basisSummary").textContent = basisSummary(r, confidence);
+    element("scorePath").textContent = scorePath(r);
+    const list = element("basisChecks");
+    list.replaceChildren();
+    for (const [name, value, minimum] of confidence.checks) {
+      const li = root.ownerDocument.createElement("li");
+      let state = "Offen";
+      if (value >= minimum) state = "Erfüllt";
+      li.textContent = state + " · " + name + " · " + value + " (mindestens " + minimum + ")";
+      list.append(li);
+    }
+    const genre = element("textGenre");
+    genre.onchange =
+      /** Explain the chosen genre without changing scores.
+       * @returns {void} Updates contextual guidance. */
+      () => {
+        element("genreNote").textContent = genreNotes[genre.value];
+      };
+    genre.onchange();
     const meaning = element("analysisMeaning");
     meaning.replaceChildren();
     paragraph(meaning, messages.meaningLabel, messages.analysisMeaning);

@@ -62,12 +62,12 @@ export const messages = {
   verdict:
     "Der Text zeigt {0}. Das Ergebnis ist heuristisch und darf nicht als Beweis für KI-Autorenschaft verwendet werden.",
   words: "{0} Wörter",
-  signals: "{0} von 9",
+  signals: "{0} von {1}",
   meaningLabel: "Was bedeutet das Ergebnis?",
   analysisMeaning:
     "Der KI-Indikator beschreibt die Auffälligkeit statistischer und stilistischer Muster im Text. Er gibt keine Wahrscheinlichkeit für KI-Autorenschaft an. Auch menschliche Texte können hohe Werte erreichen; KI-Texte können unauffällig bleiben.",
   confidenceMeaning:
-    "Die Aussagekraft beschreibt, wie viel Text und wie viele Merkmalsgruppen auswertbar sind. Auch „hoch“ bedeutet keine hohe Sicherheit über die Herkunft. Die Gruppen sind keine unabhängigen Beweise und die Einstufung ist keine gemessene Trefferquote.",
+    "Die Datengrundlage beschreibt den Umfang des auswertbaren Materials. Auch „hoch“ sagt nichts darüber aus, wie oft das Verfahren die Herkunft richtig einschätzt.",
   shortTextMeaning:
     "Bei diesem kurzen Text stehen nur wenige sprachliche Muster zum Vergleich zur Verfügung. Einzelne Formulierungen können das Ergebnis stark beeinflussen; der Score wird deshalb in Richtung des neutralen Werts 50 abgeschwächt.",
   synthMeaning:
@@ -127,7 +127,7 @@ export const messages = {
   findingUnicode: "{0} Unicode-Fundstellen",
   findingNone: "keine einzelne Signalgruppe ist stark auffällig",
   finding:
-    "Die stärkste Signalgruppe ist {0} mit {1}/100. Auffällig sind {2}. Die Aussagekraft der Analyse ist {3}. {4}Der Gesamtscore sollte als heuristische Musterbewertung und nicht als Herkunftsnachweis gelesen werden.",
+    "Die stärkste Signalgruppe ist {0} mit {1}/100. Auffällig sind {2}. Die Datengrundlage ist {3}. {4}Der Gesamtscore sollte als heuristische Musterbewertung und nicht als Herkunftsnachweis gelesen werden.",
   findingUnicodeNote:
     "Die Unicode-Marker sind ein technischer Befund, aber kein Beweis für KI-Autorenschaft. ",
   regularity: "Regelmäßigkeit",

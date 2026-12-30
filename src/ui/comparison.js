@@ -1,3 +1,4 @@
+import { confidenceInfo } from "../analysis/scoring.js";
 import { analyze } from "../analysis/analyze.js";
 import { renderPassages } from "./passage-view.js";
 
@@ -175,6 +176,7 @@ export function setupComparison(doc) {
       notes.push(
         "Aus stilistischen Ähnlichkeiten lässt sich keine gemeinsame Autorschaft ableiten.",
       );
+      notes.push("Datengrundlage für A " + confidenceInfo(a).label + ", für B " + confidenceInfo(b).label + ". Die Einstufung beschreibt den Textumfang und die auswertbaren Merkmale.");
       get("pairSummary").textContent = notes.join(" ");
       for (const [label, ...values] of comparisonRows(a, b)) {
         const tr = get("pairRows").insertRow();

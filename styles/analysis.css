@@ -209,3 +209,10 @@
   overflow-wrap: anywhere;
 }
 .pass-reader .rhetoric-current { outline: 2px solid #96318d; }
+#basisSummary { margin: 12px 0; }
+.basis-details { margin: 10px 0; }
+.basis-details summary { color: #2148a1; font-weight: 650; cursor: pointer; }
+.genre-line { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px; }
+.genre-line label { font-weight: 650; margin-right: 10px; }
+.genre-line select { max-width: 100%; padding: 8px; border: 1px solid #aebccf; border-radius: 6px; background: white; color: var(--text); }
+.genre-line p { font-size: 14px; }

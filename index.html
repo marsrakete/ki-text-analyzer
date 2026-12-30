@@ -154,7 +154,7 @@
             <div class="scoreHeroLabel">Auffälligkeit sprachlicher Muster</div>
             <div class="scoreHeroValue" id="scoreText"></div>
             <div class="scoreHeroNote">
-              KI-Indikator · Kein Herkunftsnachweis
+              Musterwert · Keine Wahrscheinlichkeit für KI-Autorschaft
             </div>
           </div>
           <div class="bar score-bar-space"><div id="scoreBar"></div></div>
@@ -188,7 +188,7 @@
 
           <div class="confidenceBox">
             <div>
-              <span class="small">Aussagekraft</span><br /><strong
+              <span class="small">Datengrundlage</span><br /><strong
                 id="confidenceLabel"
                 >–</strong
               >
@@ -200,11 +200,38 @@
               >
             </div>
             <div>
-              <span class="small">Auswertbare Merkmalsgruppen</span
+              <span class="small">Erfüllte Kriterien</span
               ><br /><strong id="confidenceSignals">–</strong>
             </div>
+            <div>
+              <span class="small">Technische Spuren</span><br />
+              <strong id="traceCount"></strong>
+            </div>
           </div>
-
+          <div id="basisSummary" class="notice"></div>
+          <details class="basis-details">
+            <summary>Wie wird die Datengrundlage eingestuft?</summary>
+            <p>Ab 180 Wörtern und sechs erfüllten Kriterien gilt die Datengrundlage als mittel, ab 500 Wörtern und acht Kriterien als hoch. Sonst ist sie niedrig. Diese Schwellen sind heuristisch. Mehrere Kriterien hängen zusammen.</p>
+            <ul id="basisChecks"></ul>
+          </details>
+          <details class="basis-details">
+            <summary>Wie entstehen meine Punkte?</summary>
+            <p id="scorePath"></p>
+            <p>Die vier Teilwerte beschreiben unterschiedliche Merkmale. Der Gesamtwert wird separat berechnet. Die technische Prüfung und die zusätzliche Rhetorikanalyse vergeben keine Punkte.</p>
+            <a href="#scoreReasons">Alle einzelnen Beiträge ansehen</a>
+          </details>
+          <div class="genre-line">
+            <label for="textGenre">Textsorte (optional)</label>
+            <select id="textGenre">
+              <option value="general">Keine Angabe</option>
+              <option value="admin">Verwaltung und Geschäftskorrespondenz</option>
+              <option value="press">Pressemitteilung</option>
+              <option value="academic">Wissenschaftlicher Text</option>
+              <option value="fiction">Erzählung oder Dialog</option>
+              <option value="list">Liste oder Anleitung</option>
+            </select>
+            <p id="genreNote" role="status"></p>
+          </div>
           <div class="resultMeaning" id="analysisMeaning"></div>
           <h3>Forensischer Befund</h3>
           <div class="forensic" id="forensicFinding"></div>
@@ -560,7 +587,7 @@
         </div>
 
         <div class="card">
-          <h2>8. Begründung des Scores</h2>
+          <h2 id="scoreReasons">8. Begründung des Scores</h2>
           <div id="scoreExplanation"></div>
           <table>
             <thead>
@@ -1001,7 +1028,7 @@
           </li>
           <li>
             Sie kann aus kurzen Texten nur wenige Muster ableiten. Auch eine
-            hohe angezeigte Aussagekraft bestätigt keine KI-Autorenschaft.
+            umfangreiche Datengrundlage bestätigt keine KI-Autorenschaft.
           </li>
           <li>
             Sie bewertet weder den Wahrheitsgehalt noch die Qualität eines

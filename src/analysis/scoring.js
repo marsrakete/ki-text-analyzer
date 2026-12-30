@@ -281,6 +281,7 @@ export function buildScores(metrics) {
       }
     }
   }
+  const rawScore = score;
   if (ws.length < 80) {
     const before = score;
     score = 50 + (score - 50) * 0.45;
@@ -306,10 +307,13 @@ export function buildScores(metrics) {
       analysisContent.text_mittellanger_text_aussagekraft_bleibt_eingeschrankt,
     );
   }
+  const adjustedScore = score;
   score = clamp(Math.round(score), 5, 95);
   return {
     score,
     scoreParts,
+    rawScore,
+    adjustedScore,
     reasons,
   };
 }
@@ -404,17 +408,21 @@ export function buildSubscores(r) {
  * @param {object} r Complete analysis result.
  * @returns {object} Result of this operation. */
 export function confidenceInfo(r) {
-  const groups = [
-    r.ss.length >= 4,
-    r.ws.length >= 80,
-    r.biProfile.total >= 30,
-    r.entropyWindows.length >= 2,
-    r.para.count >= 2,
-    r.functionProfile.length >= 5,
-    r.sentLens.length >= 5,
-    r.uni.length >= 0,
-    r.punctProfile.density >= 0,
-  ].filter(Boolean).length;
+  const checks = [
+    ["Sätze mit Wörtern", r.sentLens.length, 4],
+    ["Wörter", r.ws.length, 80],
+    ["Wortpaare", r.biProfile.total, 30],
+    ["Fenster für Wortentropie", r.entropyWindows.length, 2],
+    ["Absätze", r.para.count, 2],
+    ["Erfasste Funktionswörter (max. 12 verschiedene)", r.functionProfile.length, 5],
+    ["Sätze für den Rhythmusvergleich", r.sentLens.length, 8],
+    ["Fenster für Satzlängenschwankungen", r.burstWindows.length, 2],
+    ["Verschiedene Wörter", new Set(r.ws).size, 30],
+  ];
+  let groups = 0;
+  for (const [, value, minimum] of checks) {
+    if (value >= minimum) groups++;
+  }
   let label = analysisContent.text_niedrig;
   if (r.ws.length >= 500 && groups >= 8) {
     label = analysisContent.text_hoch;
@@ -424,6 +432,7 @@ export function confidenceInfo(r) {
   return {
     label,
     groups,
+    checks,
   };
 }
 /** Choose the central verdict label and presentation class for a score.
