@@ -1,3 +1,4 @@
+import { setupComparison } from "./comparison.js";
 import { analyze } from "../analysis/analyze.js";
 import { gzipRatio } from "../services/compression.js";
 import { createAssetStore } from "../services/asset-store.js";
@@ -132,6 +133,7 @@ export function initializePage(document, environment) {
     messages,
     synthid,
   });
+  setupComparison(document);
   return {
     analysis,
     synthid,

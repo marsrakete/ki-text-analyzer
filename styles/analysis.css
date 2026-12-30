@@ -101,12 +101,12 @@
   margin: 14px 0 6px;
 }
 
-#passages .technical { --tint: #ffd9df; }
-#passages .phrase { --tint: #e4d9ff; }
-#passages .transition { --tint: #cceafe; }
-#passages .opening { --tint: #ffdfba; }
-#passages .repeat { --tint: #bdeee2; }
-#passages .length { --tint: #fff1a4; }
+:is(#passages, #pairResults) .technical { --tint: #ffd9df; }
+:is(#passages, #pairResults) .phrase { --tint: #e4d9ff; }
+:is(#passages, #pairResults) .transition { --tint: #cceafe; }
+:is(#passages, #pairResults) .opening { --tint: #ffdfba; }
+:is(#passages, #pairResults) .repeat { --tint: #bdeee2; }
+:is(#passages, #pairResults) .length { --tint: #fff1a4; }
 .pass-tabs, .pass-filters { display: flex; gap: 7px; margin: 14px 0; }
 .pass-tabs { overflow-x: auto; padding: 4px; }
 .pass-filters { flex-wrap: wrap; }
@@ -152,3 +152,37 @@
   background: var(--tint);
 }
 .pass-mark:hover, .pass-mark:focus { outline: 2px solid #315efb; }
+
+.mode-switch {
+  display: flex;
+  gap: 5px;
+  padding: 5px;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: #edf2fb;
+}
+.mode-switch button { background: transparent; color: #234196; }
+.mode-switch [aria-pressed="true"] { color: white; background: var(--accent); }
+#singleActions[hidden] { display: none; }
+#sources label { font-weight: 650; }
+#sources.paired, .pair-readers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+#sources.paired textarea { margin-top: 6px; }
+.comparison { table-layout: fixed; font-variant-numeric: tabular-nums; }
+.comparison th:first-child { width: 43%; }
+.comparison tbody th { color: var(--text); font-size: inherit; font-weight: 500; }
+.comparison tr > :not(:first-child) { text-align: right; }
+.comparison tbody tr:nth-child(odd) { background: #f5f8fc; }
+.comparison td:last-child { color: #2148a1; font-weight: 600; }
+@media (max-width: 760px) {
+  #sources.paired, .pair-readers { grid-template-columns: minmax(0, 1fr); }
+  #sources.paired textarea { min-height: 145px; }
+  .comparison { font-size: 13px; }
+  .comparison th, .comparison td { padding: 7px 2px; }
+  .mode-switch button { padding: 10px 8px; }
+}

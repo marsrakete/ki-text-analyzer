@@ -92,12 +92,33 @@
 
       <div class="card">
         <h2>Text eingeben</h2>
+        <div class="mode-switch" role="group" aria-label="Analysemodus">
+          <button id="singleMode" aria-pressed="true">Einzeltext</button>
+          <button id="pairMode" aria-pressed="false">Zwei Texte vergleichen (A/B)</button>
+        </div>
+        <div id="sources">
+          <div>
+            <label id="labelA" for="input" hidden>Text A · Ausgangstext</label>
         <textarea
           id="input"
           placeholder="Text hier einfügen …"
           aria-label="Text zur Analyse"
         ></textarea>
-        <div class="actions">
+          </div>
+          <div id="secondSource" hidden>
+            <label for="inputB">Text B · Vergleichstext</label>
+            <textarea id="inputB" placeholder="Zweiten Text hier einfügen …"></textarea>
+          </div>
+        </div>
+        <div id="pairActions" hidden>
+          <div class="actions">
+            <button class="primary" id="compareBtn">Texte vergleichen</button>
+            <button class="secondary" id="swapBtn">A und B tauschen</button>
+            <button class="secondary" id="clearPair">Beide leeren</button>
+          </div>
+          <p role="status" id="pairMessage"></p>
+        </div>
+        <div class="actions" id="singleActions">
           <button class="primary" id="analyzeBtn">Analysieren</button>
           <button class="secondary" id="sampleBtn">Beispiel einsetzen</button>
           <button class="secondary" id="clearBtn">Leeren</button>
@@ -110,6 +131,21 @@
         ></p>
       </div>
 
+      <section id="pairResults" class="card" hidden aria-labelledby="pairTitle">
+        <h2 tabindex="-1" id="pairTitle">Textvergleich A/B</h2>
+        <p id="pairSummary" class="notice"></p>
+        <table class="comparison">
+          <thead><tr><th scope="col">Merkmal</th><th scope="col">Text A</th><th scope="col">Text B</th><th scope="col">B − A</th></tr></thead>
+          <tbody id="pairRows"></tbody>
+        </table>
+        <p class="small">Positive Differenzen bedeuten höhere Werte in B. Bei Anteilen steht die Differenz in Prozentpunkten. Wortschatz und Trefferzahlen hängen von der Textlänge ab. Die Scorewerte sind keine Wahrscheinlichkeiten. Der Vergleich prüft keine Wasserzeichen.</p>
+        <h3>Abschnittsanalyse beider Texte</h3>
+        <p>Wähle pro Text einen Wortbereich. Klicke auf eine Markierung, um die Erklärung zu lesen.</p>
+        <div class="pair-readers">
+          <div><h3>Text A</h3><div id="readerA"></div></div>
+          <div><h3>Text B</h3><div id="readerB"></div></div>
+        </div>
+      </section>
       <div id="results" class="hidden">
         <div class="card">
           <h2>Gesamteinschätzung</h2>
@@ -175,8 +211,8 @@
         </div>
 
         <div class="card">
-          <h2>Textstellen im Vergleich</h2>
-          <p>Wähle einen Abschnitt oder klicke auf eine Markierung für Details. Die Farben unterscheiden Merkmale. Einzelne Treffer belegen keine KI-Autorschaft.</p>
+          <h2>Abschnittsanalyse</h2>
+          <p>Klicke auf einen Wortbereich, um den Abschnitt zu lesen. „Gesamt“ zeigt wieder den ganzen Text. Klicke auf farbige Stellen für Details. Die Farben unterscheiden Merkmale. Einzelne Treffer belegen keine KI-Autorschaft.</p>
           <div id="passages"></div>
         </div>
 
