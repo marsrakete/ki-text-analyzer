@@ -284,3 +284,7 @@ npm run test:browser
 ```
 
 Erst nach bestandenem Vergleich und erfolgreichen Prüfungen gehört die Änderung in einen regulären Commit und die Veröffentlichung der Website. Die privaten Testtexte werden dabei weiterhin nicht veröffentlicht. Ein vollständiges Nachtrainieren eines Modells ist für diesen Ablauf weder vorgesehen noch nötig.
+
+## ROC und Schwellenwerte
+
+[Historische Paare vergleichen und private Texte lokal neu bewerten](AUSWERTUNG.md)

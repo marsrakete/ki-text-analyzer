@@ -1,0 +1,99 @@
+{
+  "ws": [
+    "abcde",
+    "а",
+    "ω"
+  ],
+  "ss": [
+    "ABCDE 😀 А Ω"
+  ],
+  "sentLens": [
+    3
+  ],
+  "avgSentence": 3,
+  "ent": 1.584962500721156,
+  "uni": [
+    {
+      "index": 1,
+      "cp": 8203,
+      "name": "ZERO WIDTH SPACE",
+      "char": "​",
+      "label": "ZWSP",
+      "encoded": false,
+      "contextual": false
+    },
+    {
+      "index": 3,
+      "cp": 8288,
+      "name": "WORD JOINER",
+      "char": "⁠",
+      "label": "WJ",
+      "encoded": false,
+      "contextual": false
+    },
+    {
+      "index": 5,
+      "cp": 173,
+      "name": "SOFT HYPHEN",
+      "char": "­",
+      "label": "SHY",
+      "encoded": false,
+      "contextual": false
+    },
+    {
+      "index": 7,
+      "cp": 8291,
+      "name": "INVISIBLE SEPARATOR",
+      "char": "⁣",
+      "label": "IS",
+      "encoded": false,
+      "contextual": false
+    }
+  ],
+  "avgWord": 2.3333333333333335,
+  "wordLenSD": 1.8856180831641267,
+  "wordLenCV": 0.8081220356417685,
+  "medSentence": 3,
+  "shortWords": 0.6666666666666666,
+  "para": {
+    "count": 1,
+    "mean": 3,
+    "sd": 0,
+    "cv": 0
+  },
+  "rootTTR": 1.7320508075688774,
+  "charEntropy": 3.027169118440619,
+  "lz": 0.8333333333333334,
+  "biProfile": {
+    "total": 2,
+    "unique": 2,
+    "diversity": 1,
+    "repeatRate": 0,
+    "entropy": 1,
+    "gini": 0,
+    "top": [
+      [
+        "abcde а",
+        1
+      ],
+      [
+        "а ω",
+        1
+      ]
+    ]
+  },
+  "triProfile": {
+    "total": 1,
+    "unique": 1,
+    "diversity": 1,
+    "repeatRate": 0,
+    "entropy": 0,
+    "gini": 0,
+    "top": [
+      [
+        "abcde а ω",
+        1
+      ]
+    ]
+  }
+}
