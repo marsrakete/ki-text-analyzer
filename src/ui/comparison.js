@@ -54,6 +54,13 @@ export function comparisonRows(a, b) {
     a.phrases.length,
     b.phrases.length,
   );
+  row("Rhetorische Muster", a.rhetoric.length, b.rhetoric.length);
+  row(
+    "Rhetorische Muster je 100 Wörter",
+    (100 * a.rhetoric.length) / a.ws.length,
+    (100 * b.rhetoric.length) / b.ws.length,
+    1,
+  );
   row("Technische Spuren", a.uni.length, b.uni.length);
   if (Math.min(a.ws.length, b.ws.length) >= 80)
     row("Sprachlicher Score (0–100)", a.score, b.score);

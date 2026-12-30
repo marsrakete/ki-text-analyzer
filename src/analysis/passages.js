@@ -41,6 +41,10 @@ export function passages(source, result) {
   function add(kind, first, end, note) {
     hits.push({ kind, start: pos[first], end: pos[end - 1] + 1, note });
   }
+  for (const item of result.rhetoric) {
+    add("rhetoric", item.start, item.end, item.type + " · " + item.note);
+    hits.at(-1).type = item.type;
+  }
   for (const item of result.uni) {
     hits.push({
       kind: "technical",

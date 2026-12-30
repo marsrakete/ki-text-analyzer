@@ -192,3 +192,20 @@
 #cleanup label { display: block; margin: 8px 0; }
 #cleanup input[type=checkbox] { width: auto; accent-color: var(--accent); }
 #cleanPreview { min-height: 145px; margin-bottom: 10px; }
+
+:is(#passages, #pairResults) .rhetoric { --tint: #f7d8f6; }
+.rhetoric-panel {
+  background: #fcf6fc;
+  border-left: 3px solid #995394;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.rhetoric-panel .small { color: #57495e; }
+.rhetoric-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.rhetoric-links button {
+  background: #f7d8f6;
+  color: #60295e;
+  padding: 7px 10px;
+  overflow-wrap: anywhere;
+}
+.pass-reader .rhetoric-current { outline: 2px solid #96318d; }

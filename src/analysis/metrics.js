@@ -1,3 +1,4 @@
+import { rhetoric } from "./rhetoric.js";
 import {
   mean,
   stddev,
@@ -834,6 +835,7 @@ export function collectMetrics(text) {
     phrases,
     uni,
     analysisText: text,
+    rhetoric: rhetoric(text),
     scripts,
     repeats,
     triRepeat,

@@ -2,6 +2,7 @@ import { passages } from "../analysis/passages.js";
 
 const labels = {
   technical: "Technische Spuren",
+  rhetoric: "Rhetorik",
   phrase: "Formulierungen",
   transition: "Übergänge",
   opening: "Satzanfänge",
@@ -45,6 +46,15 @@ export function renderPassages(host, source, result) {
   const tabs = node(host, "div", "pass-tabs");
   const description = node(host, "p", "pass-note");
   const filters = node(host, "div", "pass-filters");
+  const panel = node(host, "div", "rhetoric-panel");
+  const heading = node(panel, "strong", "");
+  node(
+    panel,
+    "p",
+    "small",
+    "Deutsche Satzmuster und Wortfolgen. Wähle eine Kategorie, um zum nächsten Treffer zu springen. Die neuen Regeln verändern den Score nicht.",
+  );
+  const links = node(panel, "div", "rhetoric-links");
   const note = node(host, "p", "pass-help");
   note.setAttribute("aria-live", "polite");
   const reader = node(host, "div", "pass-reader");
@@ -61,10 +71,16 @@ export function renderPassages(host, source, result) {
     ]);
     let count = 0;
     const counts = new Map();
+    const groups = new Map();
+    const targets = new Map();
     for (const hit of hits) {
       if (hit.end <= start || hit.start >= end) continue;
       counts.set(hit.kind, (counts.get(hit.kind) || 0) + 1);
       if (!enabled.has(hit.kind)) continue;
+      if (hit.kind === "rhetoric") {
+        if (!groups.has(hit.type)) groups.set(hit.type, []);
+        groups.get(hit.type).push(hit);
+      }
       count++;
       for (const point of [
         Math.max(start, hit.start),
@@ -108,6 +124,11 @@ export function renderPassages(host, source, result) {
             }
           }
           const mark = node(reader, "button", "pass-mark " + kind, value);
+          for (const hit of active) {
+            if (hit.kind !== "rhetoric") continue;
+            if (!targets.has(hit)) targets.set(hit, []);
+            targets.get(hit).push(mark);
+          }
           mark.title = reasons.join("\n");
           mark.setAttribute("aria-label", value + " · " + mark.title);
         }
@@ -117,6 +138,33 @@ export function renderPassages(host, source, result) {
         else active.add(hit);
       }
       last = point;
+    }
+    panel.hidden = !enabled.has("rhetoric") && counts.has("rhetoric");
+    heading.textContent =
+      "Rhetorikanalyse · " + (counts.get("rhetoric") || 0) + " Treffer";
+    links.replaceChildren();
+    for (const [type, group] of groups) {
+      let next = 0;
+      const link = node(links, "button", "", type + " · " + group.length);
+      link.onclick =
+        /** Reveal the next matching span in the active reading pane.
+         * @returns {void} Updates the explanation and scroll position. */
+        () => {
+          const hit = group[next];
+          const marks = targets.get(hit);
+          const target = marks[0];
+          for (const previous of reader.querySelectorAll(".rhetoric-current"))
+            previous.classList.remove("rhetoric-current");
+          for (const mark of marks) mark.classList.add("rhetoric-current");
+          reader.scrollTop =
+            reader.scrollTop +
+            target.getBoundingClientRect().top -
+            reader.getBoundingClientRect().top -
+            30;
+          link.textContent = type + " · " + (next + 1) + "/" + group.length;
+          note.textContent = hit.note;
+          next = (next + 1) % group.length;
+        };
     }
   }
   reader.onclick =
