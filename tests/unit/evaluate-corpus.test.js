@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, writeFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { evaluate, roc } from "../../scripts/evaluate-corpus.js";
+import { evaluate, roc, modelIdentity } from "../../scripts/evaluate-corpus.js";
 
 test("ROC respects ties and score direction", () => {
   assert.equal(roc([1], [1]).auc, 0.5);
@@ -63,4 +63,10 @@ test("private inputs use current rhetoric metrics and keep raw text out of repor
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
+});
+
+test("observation timestamps do not split model cohorts", () => {
+  const model = { visibleLabel: "unknown", observedAt: "2026-10-15T10:00:00Z" };
+  assert.deepEqual(modelIdentity(model), modelIdentity({ ...model, observedAt: "2026-10-15T10:30:00Z" }));
+  assert.notDeepEqual(modelIdentity(model), modelIdentity({ ...model, exactVersion: "v2" }));
 });

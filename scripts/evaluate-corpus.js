@@ -200,7 +200,7 @@ async function local(path, seen) {
       if (r.original) kind = "rewrite";
       add(
         r.id,
-        JSON.stringify([kind, answer.provider, answer.model]),
+        JSON.stringify([kind, answer.provider, modelIdentity(answer.model)]),
         answer.text,
       );
     }
@@ -251,4 +251,16 @@ if (
   resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
   console.log(JSON.stringify(await evaluate(process.argv.slice(2)), null, 2));
+}
+
+/** Keep stable model metadata and discard observation timestamps.
+ * @param {string|object} model Collector metadata.
+ * @returns {string|object} Stable grouping identity. */
+export function modelIdentity(model) {
+  if (typeof model === "string") return model;
+  return {
+    visibleLabel: model.visibleLabel || null,
+    exactVersion: model.exactVersion || null,
+    versionVerified: model.versionVerified === true,
+  };
 }
