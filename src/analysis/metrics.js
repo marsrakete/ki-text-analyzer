@@ -13,7 +13,7 @@ import {
   functionWords as functionWordList,
   profileFunctionWords,
 } from "../content/reference-data.js";
-import { unicodeScan, scriptMix } from "./unicode.js";
+import { normalizeMarkers, unicodeScan, scriptMix } from "./unicode.js";
 /** Return up to eight repeated content words with their occurrence counts.
  * @param {string[]} tokens Normalized word sequence.
  * @param {number} minLen Minimum included word length.
@@ -716,6 +716,8 @@ function functionWordProfile(tokens) {
  * @param {string} text Source text.
  * @returns {object} Result of this operation. */
 export function collectMetrics(text) {
+  const uni = unicodeScan(text);
+  text = normalizeMarkers(text, uni);
   const ws = words(text);
   const ss = sentences(text);
   const sentLens = ss
@@ -772,7 +774,6 @@ export function collectMetrics(text) {
       return lower.includes(w);
     },
   );
-  const uni = unicodeScan(text);
   const scripts = scriptMix(text);
   const repeats = topRepeated(ws);
   const biProfile = ngramProfile(ws, 2);
@@ -832,6 +833,7 @@ export function collectMetrics(text) {
     transitions,
     phrases,
     uni,
+    analysisText: text,
     scripts,
     repeats,
     triRepeat,

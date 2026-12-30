@@ -4,7 +4,6 @@ import { stddev } from "../shared/statistics.js";
 import { buildSubscores, confidenceInfo, band } from "../analysis/scoring.js";
 import { buildAnalysisModel } from "./analysis-model.js";
 import { format } from "../content/de.js";
-import { unicodeLabels } from "../content/reference-data.js";
 
 /** Create the analysis view with explicitly supplied DOM and content.
  * @param {object} config Page root, template collection and messages.
@@ -33,25 +32,17 @@ export function createAnalysisView({ root, templates, messages }) {
 
   /** Show safe text with inline Unicode-marker nodes.
    * @param {string} text Original source text.
+   * @param {Array} findings Markers at original source offsets.
    * @returns {void} Replaces the visualization. */
-  function renderUnicode(text) {
+  function renderUnicode(text, findings) {
     const fragment = root.ownerDocument.createDocumentFragment();
-    let run = "";
-    for (const char of text) {
-      const label = unicodeLabels.get(char.codePointAt(0));
-      if (label) {
-        fragment.append(root.ownerDocument.createTextNode(run));
-        run = "";
-        fragment.append(
-          cloneTemplate(templates.marker, {
-            text: "[" + label + "]",
-          }),
-        );
-      } else {
-        run += char;
-      }
+    let start = 0;
+    for (const item of findings) {
+      fragment.append(root.ownerDocument.createTextNode(text.slice(start, item.index)));
+      fragment.append(cloneTemplate(templates.marker, { text: "[" + item.label + "]" }));
+      start = item.index + item.char.length;
     }
-    fragment.append(root.ownerDocument.createTextNode(run));
+    fragment.append(root.ownerDocument.createTextNode(text.slice(start)));
     element("unicodeVisualized").replaceChildren(fragment);
   }
 
@@ -106,7 +97,7 @@ export function createAnalysisView({ root, templates, messages }) {
    * @returns {void} Updates all result sections atomically within this call. */
   function render(text, result, compression) {
     const r = result;
-    const model = buildAnalysisModel(text, r, compression);
+    const model = buildAnalysisModel(r.analysisText ?? text, r, compression);
     const [label, className] = band(r.score);
     const verdict = cloneTemplate(templates.verdict, {
       label,
@@ -230,7 +221,9 @@ export function createAnalysisView({ root, templates, messages }) {
     if (r.uni.length) {
       unicodeLabel = format(messages.invisibleCount, r.uni.length);
       unicodeDetail = messages.invisibleWarning;
-      unicodeClass = "bad";
+      for (const item of r.uni) {
+        if (!item.contextual || item.encoded) unicodeClass = "warn";
+      }
     }
     const summary = cloneTemplate(templates.verdict, {
       label: unicodeLabel,
@@ -260,7 +253,7 @@ export function createAnalysisView({ root, templates, messages }) {
       );
       details.append(table);
     }
-    renderUnicode(text);
+    renderUnicode(text, r.uni);
     if (r.scripts.cyr + r.scripts.greek > 0 && r.scripts.latin > 20) {
       paragraph(
         details,

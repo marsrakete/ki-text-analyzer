@@ -17,8 +17,8 @@ export function createAnalysisController({
    * @returns {Promise<void>} Resolves after rendering or handling an error. */
   async function analyze() {
     const current = ++generation;
-    const text = elements.input.value.trim();
-    if (!text) {
+    const text = elements.input.value;
+    if (!text.trim() && !/[\ufeff\u00a0\u202f]/u.test(text)) {
       view.busy(false);
       view.error(messages.enterText);
       return;
@@ -26,14 +26,14 @@ export function createAnalysisController({
     view.busy(true);
     try {
       const result = analyzeText(text);
-      const compression = await compress(text);
+      const compression = await compress(result.analysisText ?? text);
       if (current !== generation) {
         return;
       }
       if (synthid) {
         result.synthChecks = await synthid.analyzeBoth(text);
       }
-      if (current === generation && elements.input.value.trim() === text) {
+      if (current === generation && elements.input.value === text) {
         view.render(text, result, compression);
       }
     } catch (error) {

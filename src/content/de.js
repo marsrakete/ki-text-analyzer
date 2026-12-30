@@ -94,9 +94,9 @@ export const messages = {
   scoreUp: "KI-Indikator steigt",
   scoreDown: "KI-Indikator sinkt",
   scoreNeutral: "Ausgangspunkt",
-  invisibleCount: "{0} unsichtbare/auffällige Unicode-Zeichen",
+  invisibleCount: "{0} Unicode-Fundstellen (inkl. URL-Kodierungen)",
   invisibleWarning:
-    "Das ist ein technischer Befund, aber kein Beweis für ein KI-Wasserzeichen. Solche Zeichen können auch aus Copy/Paste, Office, Websites oder typografischer Bearbeitung stammen.",
+    "Die Tabelle zeigt die Positionen im Original. URL-kodierte Zeichen sind mit URL gekennzeichnet.",
   noInvisible: "Keine typischen unsichtbaren Unicode-Marker gefunden",
   noInvisibleDetail:
     "Es wurden keine Zero-Width-Zeichen, Soft Hyphens oder ähnliche unsichtbare Marker erkannt.",
@@ -124,7 +124,7 @@ export const messages = {
   findingDiversity:
     "vergleichsweise geringe oder sehr gleichmäßig verteilte sprachliche Vielfalt",
   findingStyle: "mehrere typische KI-Stilmarker",
-  findingUnicode: "{0} unsichtbare Unicode-Marker",
+  findingUnicode: "{0} Unicode-Fundstellen",
   findingNone: "keine einzelne Signalgruppe ist stark auffällig",
   finding:
     "Die stärkste Signalgruppe ist {0} mit {1}/100. Auffällig sind {2}. Die Aussagekraft der Analyse ist {3}. {4}Der Gesamtscore sollte als heuristische Musterbewertung und nicht als Herkunftsnachweis gelesen werden.",
