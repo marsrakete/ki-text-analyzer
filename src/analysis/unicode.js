@@ -1,6 +1,16 @@
 import { suspiciousUnicode, unicodeLabels } from "../content/reference-data.js";
 
 const extra = new Map([
+  [0x061c, "ALM · Arabische Richtungsmarke"],
+  [0x202a, "LRE · Einbettung links nach rechts"],
+  [0x202b, "RLE · Einbettung rechts nach links"],
+  [0x202c, "PDF · Ende der Richtungsvorgabe"],
+  [0x202d, "LRO · Leserichtung links nach rechts erzwingen"],
+  [0x202e, "RLO · Leserichtung rechts nach links erzwingen"],
+  [0x2066, "LRI · Links-nach-rechts-Isolat"],
+  [0x2067, "RLI · Rechts-nach-links-Isolat"],
+  [0x2068, "FSI · Isolat mit automatischer Richtung"],
+  [0x2069, "PDI · Ende des Isolats"],
   [0x034f, "CGJ · Combining Grapheme Joiner"],
   [0x200e, "LRM · Left-to-Right Mark"],
   [0x200f, "RLM · Right-to-Left Mark"],
@@ -13,7 +23,7 @@ const extra = new Map([
  * @returns {Array} Markers with UTF-16 offsets and original source spans. */
 export function unicodeScan(text) {
   const found = [];
-  const tokens = /%f[0-4](?:%[89ab][\da-f]){3}|%e[\da-f](?:%[89ab][\da-f]){2}|%c2%a0|%cd%8f|[\s\S]/giu;
+  const tokens = /%f[0-4](?:%[89ab][\da-f]){3}|%e[\da-f](?:%[89ab][\da-f]){2}|%c2%a0|%cd%8f|%d8%9c|[\s\S]/giu;
   let previous = "";
   for (const match of text.matchAll(tokens)) {
     const char = match[0];

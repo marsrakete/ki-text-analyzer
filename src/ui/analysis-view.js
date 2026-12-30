@@ -1,3 +1,4 @@
+import { renderForensics } from "./forensics.js";
 import { renderPassages } from "./passage-view.js";
 import { cloneTemplate, renderRows } from "../shared/dom.js";
 import { pct } from "../shared/format.js";
@@ -255,6 +256,7 @@ export function createAnalysisView({ root, templates, messages }) {
       details.append(table);
     }
     renderUnicode(text, r.uni);
+    renderForensics(root, text, r.uni);
     renderPassages(element("passages"), text, r);
     if (r.scripts.cyr + r.scripts.greek > 0 && r.scripts.latin > 20) {
       paragraph(

@@ -186,3 +186,9 @@
   .comparison th, .comparison td { padding: 7px 2px; }
   .mode-switch button { padding: 10px 8px; }
 }
+#formatHints { overflow-wrap: anywhere; }
+#cleanup { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+#cleanup summary { color: #2148a1; font-weight: 650; cursor: pointer; }
+#cleanup label { display: block; margin: 8px 0; }
+#cleanup input[type=checkbox] { width: auto; accent-color: var(--accent); }
+#cleanPreview { min-height: 145px; margin-bottom: 10px; }

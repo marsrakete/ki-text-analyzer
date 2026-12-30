@@ -245,6 +245,24 @@
             <span>[BOM] Zero Width No-Break Space</span>
           </div>
           <div id="unicodeVisualized" class="markerText"></div>
+          <h3>Technische Textprüfung</h3>
+          <p class="small">Die folgenden Hinweise betreffen Schreibweise und Formatierung. Sie liefern keine zusätzlichen Scorepunkte.</p>
+          <ul id="formatHints"></ul>
+          <details id="cleanup">
+            <summary>Text bereinigen und kopieren</summary>
+            <p>Wähle die Änderungen für die Kopie aus. Das Original bleibt erhalten. Richtungszeichen und unsichtbare Wortgrenzen können sprachlich wichtig sein.</p>
+            <label><input id="cleanBasic" type="checkbox" checked /> Geschützte Leerzeichen ersetzen, weiche Trennstriche und BOM entfernen</label>
+            <label><input id="cleanNFC" type="checkbox" checked /> Kombinierte Zeichen vereinheitlichen (NFC)</label>
+            <label><input id="cleanZero" type="checkbox" /> Unsichtbare Wortgrenzen und Wortverbinder entfernen (ZWSP, WJ)</label>
+            <label><input id="cleanDirection" type="checkbox" /> Richtungszeichen entfernen</label>
+            <label><input id="cleanEncoded" type="checkbox" /> Auch URL-kodierte Formen der ausgewählten Zeichen bearbeiten und isolierte URL-kodierte VS15/VS16 entfernen</label>
+            <p class="small">Emoji-Verbindungen, sichtbare Formatierungen und HTML-Entities bleiben erhalten. Prüfe bei URL-Kodierungen besonders die Links.</p>
+            <p id="changes" role="status"></p>
+            <label for="cleanPreview">Vorschau der Kopie</label>
+            <textarea id="cleanPreview" readonly></textarea>
+            <button type="button" class="primary" id="copyClean">Bereinigten Text kopieren</button>
+            <span id="copyFeedback" role="status"></span>
+          </details>
         </div>
 
         <div class="card">
