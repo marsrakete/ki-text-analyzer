@@ -17,7 +17,7 @@ import {
   statisticalResult,
   validateRecord,
 } from "./store.js";
-import { rewriteArticle } from "./chat.js";
+import { collectArticle } from "./chat.js";
 import { createEvaluator } from "./evaluate.js";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -171,7 +171,7 @@ async function collect() {
   }
 }
 
-/** Run visible chat sessions sequentially with operator handoff at login, consent and response review.
+/** Run visible chat sessions in parallel per article in automatic mode with operator handoff at login, consent and response review.
  * @returns {Promise<boolean>} True after completion, false after an explicit stop or automatic failure. */
 async function chats() {
   const terminal = createInterface({
@@ -185,7 +185,7 @@ async function chats() {
     for (const entry of run.articles) {
       const path = recordPath(entry.id);
       const record = validateRecord(JSON.parse(await readFile(path, "utf8")));
-      const keepGoing = await rewriteArticle({
+      const keepGoing = await collectArticle({
         context,
         config: settings,
         record,
