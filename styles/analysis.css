@@ -100,3 +100,55 @@
 .score-bar-space {
   margin: 14px 0 6px;
 }
+
+#passages .technical { --tint: #ffd9df; }
+#passages .phrase { --tint: #e4d9ff; }
+#passages .transition { --tint: #cceafe; }
+#passages .opening { --tint: #ffdfba; }
+#passages .repeat { --tint: #bdeee2; }
+#passages .length { --tint: #fff1a4; }
+.pass-tabs, .pass-filters { display: flex; gap: 7px; margin: 14px 0; }
+.pass-tabs { overflow-x: auto; padding: 4px; }
+.pass-filters { flex-wrap: wrap; }
+.pass-tabs button, .pass-filters button {
+  background: #edf2f8;
+  color: #23344c;
+  white-space: nowrap;
+  padding: 8px 11px;
+}
+.pass-tabs button[aria-pressed=true] { background: var(--accent); color: white; }
+.pass-filters button[aria-pressed=true] { background: var(--tint); }
+.pass-filters button[aria-pressed=true]::before { content: "✓ "; }
+.pass-filters button:disabled { color: #58667b; cursor: default; }
+.pass-note, .pass-help { font-size: 14px; overflow-wrap: anywhere; }
+.pass-help {
+  background: var(--bg);
+  border-left: 3px solid var(--accent);
+  padding: 10px 12px;
+  white-space: pre-line;
+  max-height: 9em;
+  overflow: auto;
+}
+.pass-reader {
+  padding: 16px;
+  max-height: 26rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  line-height: 1.95;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pass-reader .pass-mark {
+  display: inline;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  text-align: left;
+  white-space: inherit;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  border-radius: 3px;
+  background: var(--tint);
+}
+.pass-mark:hover, .pass-mark:focus { outline: 2px solid #315efb; }

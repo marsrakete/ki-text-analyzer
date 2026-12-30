@@ -1,3 +1,4 @@
+import { renderPassages } from "./passage-view.js";
 import { cloneTemplate, renderRows } from "../shared/dom.js";
 import { pct } from "../shared/format.js";
 import { stddev } from "../shared/statistics.js";
@@ -254,6 +255,7 @@ export function createAnalysisView({ root, templates, messages }) {
       details.append(table);
     }
     renderUnicode(text, r.uni);
+    renderPassages(element("passages"), text, r);
     if (r.scripts.cyr + r.scripts.greek > 0 && r.scripts.latin > 20) {
       paragraph(
         details,
