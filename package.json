@@ -1,6 +1,6 @@
 {
   "name": "ki-text-analyzer",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Statischer lokaler Text-Analyzer mit modularer Stilometrie und SynthID-Referenzprüfung",
   "scripts": {
     "test": "node --test tests/unit/*.test.js tests/contracts/*.test.js",
