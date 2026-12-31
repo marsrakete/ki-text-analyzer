@@ -129,6 +129,45 @@
           role="status"
           aria-live="polite"
         ></p>
+        <details class="basis-details" id="kalibrierung">
+          <summary>Wie wurde Score V2 kalibriert? · 200 Originaltexte und 400 KI-Antworten</summary>
+          <p>
+            Wir haben 200 deutschsprachige Texte aus den Jahren 2010 bis 2020
+            gesammelt, darunter Zeitungsartikel, Bundestagsprotokolle,
+            amtliche Pressemitteilungen und Wikipedia-Beiträge. ChatGPT und
+            Google Gemini sollten jeden Text einmal umformulieren. So kamen
+            <strong>600 Einträge</strong> zusammen. In fünf Fällen lehnte die KI
+            die Aufgabe ab. Für faire Vergleiche schlossen wir jeweils das
+            Original und beide Antworten aus.
+          </p>
+          <p>
+            Mit <strong>234 Texten</strong> (78 Originalen und den zugehörigen
+            156 Umschreibungen) bestimmten wir, wie stark fünf Merkmale zählen.
+            Der Score berücksichtigt den Anteil der Funktionswörter, den Anteil
+            kurzer Wörter, die mittlere Wortlänge, die Schwankung der Satzlängen
+            und die Textlänge.
+          </p>
+          <h3>Was hat sich verbessert?</h3>
+          <p>
+            An weiteren Texten prüften wir, wie oft Originale die Schwelle
+            von 60 Punkten für KI-typische Muster erreichten. Mit V2 gab es
+            in beiden Stichproben weniger Fehlalarme.
+          </p>
+          <ul>
+            <li>20 zurückgehaltene historische Originale · <strong>2 statt 7</strong> (10 % statt 35 %)</li>
+            <li>97 journalistische Originale · <strong>13 statt 46</strong> (13,4 % statt 47,4 %)</li>
+          </ul>
+          <p>
+            Zugleich blieben mehr KI-Umschreibungen unter der Schwelle.
+            Von den 194 journalistischen Umschreibungen erreichten mit V2
+            noch 97 statt zuvor 116 mindestens 60 Punkte.
+            Frei erzeugte KI-Texte haben wir bislang nicht untersucht.
+            Der Score beschreibt sprachliche Muster und gibt keine
+            Wahrscheinlichkeit für KI-Autorschaft an.
+          </p>
+          <a href="https://github.com/marsrakete/ki-text-analyzer/blob/main/SCORE-V2.md"
+            target="_blank" rel="noopener noreferrer">Gewichtung und Testergebnisse auf GitHub ansehen</a>
+        </details>
       </div>
 
       <section id="pairResults" class="card" hidden aria-labelledby="pairTitle">
@@ -158,45 +197,6 @@
             </div>
           </div>
           <div class="bar score-bar-space"><div id="scoreBar"></div></div>
-          <details class="basis-details" id="kalibrierung">
-            <summary>Wie wurde Score V2 kalibriert? · 200 Originaltexte und 400 KI-Antworten</summary>
-            <p>
-              Wir haben 200 deutschsprachige Texte aus den Jahren 2010 bis 2020
-              gesammelt, darunter Zeitungsartikel, Bundestagsprotokolle,
-              amtliche Pressemitteilungen und Wikipedia-Beiträge. ChatGPT und
-              Google Gemini sollten jeden Text einmal umformulieren. So kamen
-              <strong>600 Einträge</strong> zusammen. In fünf Fällen lehnte die KI
-              die Aufgabe ab. Für faire Vergleiche schlossen wir jeweils das
-              Original und beide Antworten aus.
-            </p>
-            <p>
-              Mit <strong>234 Texten</strong> (78 Originalen und den zugehörigen
-              156 Umschreibungen) bestimmten wir, wie stark fünf Merkmale zählen.
-              Der Score berücksichtigt den Anteil der Funktionswörter, den Anteil
-              kurzer Wörter, die mittlere Wortlänge, die Schwankung der Satzlängen
-              und die Textlänge.
-            </p>
-            <h3>Was hat sich verbessert?</h3>
-            <p>
-              An weiteren Texten prüften wir, wie oft Originale die Schwelle
-              von 60 Punkten für KI-typische Muster erreichten. Mit V2 gab es
-              in beiden Stichproben weniger Fehlalarme.
-            </p>
-            <ul>
-              <li>20 zurückgehaltene historische Originale · <strong>2 statt 7</strong> (10 % statt 35 %)</li>
-              <li>97 journalistische Originale · <strong>13 statt 46</strong> (13,4 % statt 47,4 %)</li>
-            </ul>
-            <p>
-              Zugleich blieben mehr KI-Umschreibungen unter der Schwelle.
-              Von den 194 journalistischen Umschreibungen erreichten mit V2
-              noch 97 statt zuvor 116 mindestens 60 Punkte.
-              Frei erzeugte KI-Texte haben wir bislang nicht untersucht.
-              Der Score beschreibt sprachliche Muster und gibt keine
-              Wahrscheinlichkeit für KI-Autorschaft an.
-            </p>
-            <a href="https://github.com/marsrakete/ki-text-analyzer/blob/main/SCORE-V2.md"
-              target="_blank" rel="noopener noreferrer">Gewichtung und Testergebnisse auf GitHub ansehen</a>
-          </details>
 
           <p class="small">Die vier Stilprofile beschreiben den Text separat. Der Score V2 wird aus fünf Einzelmerkmalen berechnet.</p>
           <div class="subscore-grid">
