@@ -151,7 +151,7 @@
           <h2>Gesamteinschätzung</h2>
           <div id="verdict"></div>
           <div class="scoreHero">
-            <div class="scoreHeroLabel">Auffälligkeit sprachlicher Muster</div>
+            <div class="scoreHeroLabel">Auffälligkeit sprachlicher Muster · Score V2</div>
             <div class="scoreHeroValue" id="scoreText"></div>
             <div class="scoreHeroNote">
               Musterwert · Keine Wahrscheinlichkeit für KI-Autorschaft
@@ -159,6 +159,7 @@
           </div>
           <div class="bar score-bar-space"><div id="scoreBar"></div></div>
 
+          <p class="small">Die vier Stilprofile beschreiben den Text separat. Der Score V2 wird aus fünf Einzelmerkmalen berechnet.</p>
           <div class="subscore-grid">
             <div class="subscore">
               <div class="num" id="scoreRegularity">–</div>
@@ -742,7 +743,7 @@
                 Stärker wiederholte und regelmäßigere Texte lassen sich meist
                 besser komprimieren. GZIP und Lempel-Ziv sind deshalb
                 interessante Redundanzmaße, aber bislang schwächer als direkte
-                KI-Detektoren validiert. Sie werden nur leicht gewichtet.
+                KI-Detektoren validiert. Sie fließen nicht in Score V2 ein.
               </p>
             </div>
           </div>
@@ -794,8 +795,7 @@
             <p>
               GZIP-Kompression, Lempel-Ziv-Komplexität, Zipf-Steigung,
               Absatzsymmetrie und Satzlängen-Autokorrelation. Diese Werte sind
-              als Zusatzsignal gedacht und sollten den Score nur schwach
-              beeinflussen.
+              ergänzende Beschreibungen und verändern den Score nicht.
             </p>
           </details>
         </div>

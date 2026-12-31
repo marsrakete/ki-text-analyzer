@@ -1,9 +1,63 @@
 import { analysisContent } from "../content/analysis-de.js";
 import { clamp, stddev } from "../shared/statistics.js";
+// Fixed standardization and logistic coefficients, documented in SCORE-V2.md.
+const V2_SCALE = 9.5 / (0.7447889575629418 - 0.24285986067376727);
+
+/** Compute the V2 index from five standardized features.
+ * @param {object} metrics Descriptive text metrics.
+ * @returns {object} Display index, contributions and reasons. */
+export function buildScores(metrics) {
+  const { ws, functionWords, shortWords, avgWord, burstiness } = metrics;
+  const scoreParts = [{
+    label: "Score V2",
+    detail: "50 Punkte entsprechen den Mittelwerten der Entwicklungsstichprobe.",
+    delta: 0,
+  }];
+  const reasons = [];
+  let score = 50;
+  if (ws.length < 50) {
+    const detail = "Unter 50 Wörtern bleibt der Index bei 50. Für eine Bewertung fehlt genügend Text.";
+    return {score: 50, rawScore: 50, adjustedScore: 50, scoreParts: [
+      {label: "Zu wenig Text", detail, delta: 0},
+    ], reasons: [detail]};
+  }
+  const features = [
+    ["Funktionswörter", functionWords, 0.3759504201356354, 0.031813581577605284, -0.6772833727858857, true],
+    ["Wörter bis drei Zeichen", shortWords, 0.31908714085847323, 0.03155837087388664, -0.4360235147085923, true],
+    ["Mittlere Wortlänge", avgWord, 6.404617726687103, 0.40763722691382787, 0.2563706279600962, false],
+    ["Relative Streuung der Satzlängen", burstiness, 0.5227109841806983, 0.13483703806608574, -0.4920074198359349, false],
+    ["Textlänge (logarithmiert)", Math.log(ws.length), 5.9893696785102595, 0.7003406617058523, 0.331104227039826, false],
+  ];
+  const decimal = new Intl.NumberFormat("de-DE", {maximumFractionDigits: 2});
+  const percent = new Intl.NumberFormat("de-DE", {style: "percent", maximumFractionDigits: 2});
+  for (const [label, value, mean, sd, weight, ratio] of features) {
+    let fmt = decimal;
+    if (ratio) fmt = percent;
+    const delta = V2_SCALE * weight * ((value - mean) / sd);
+    const detail = "Messwert " + fmt.format(value) + ", Mittelwert der Stichprobe " + fmt.format(mean) + ".";
+    scoreParts.push({label, detail, delta});
+    score += delta;
+  }
+  const ranked = scoreParts.slice(1).sort(
+    /** Order by absolute contribution.
+     * @param {object} a First contribution.
+     * @param {object} b Second contribution.
+     * @returns {number} Sort order. */
+    (a, b) => Math.abs(b.delta) - Math.abs(a.delta),
+  );
+  for (const part of ranked.slice(0, 3)) {
+    if (Math.abs(part.delta) < 0.05) continue;
+    let verb = " senkt";
+    if (part.delta > 0) verb = " erhöht";
+    reasons.push("Der Wert für „" + part.label + "“" + verb + " den Indikator um " + decimal.format(Math.abs(part.delta)) + " Punkte vor Rundung und möglichen Korrekturen.");
+  }
+  return finishScore(ws, score, scoreParts, reasons);
+}
+
 /** Apply the existing heuristic weights and length corrections.
  * @param {object} metrics Collected text metrics.
  * @returns {object} Result of this operation. */
-export function buildScores(metrics) {
+export function buildScoresV1(metrics) {
   const {
     ws,
     ss,
@@ -281,6 +335,16 @@ export function buildScores(metrics) {
       }
     }
   }
+  return finishScore(ws, score, scoreParts, reasons);
+}
+
+/** Apply shared presentation rules.
+ * @param {string[]} ws Words.
+ * @param {number} score Unadjusted index.
+ * @param {object[]} scoreParts Display contributions.
+ * @param {string[]} reasons Short explanations.
+ * @returns {object} Final score and calculation. */
+function finishScore(ws, score, scoreParts, reasons) {
   const rawScore = score;
   if (ws.length < 80) {
     const before = score;

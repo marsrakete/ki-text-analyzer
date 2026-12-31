@@ -5,6 +5,7 @@ import { analyze } from "../../src/analysis/analyze.js";
 import { collectMetrics } from "../../src/analysis/metrics.js";
 import {
   buildScores,
+  buildScoresV1,
   buildSubscores,
   confidenceInfo,
   band,
@@ -30,7 +31,8 @@ test(
   () => {
     assert.equal(calibratedScores.length, baseline.length);
     for (const [index, fixture] of baseline.entries()) {
-      const result = analyze(fixture.text);
+      const current = analyze(fixture.text);
+      const result = { ...current, ...buildScoresV1(current) };
       const {
         reasons,
         analysisText,
@@ -68,7 +70,7 @@ test(
         ][index],
       );
       assert.ok(Array.isArray(reasons));
-      assert.deepEqual(buildScores(collectMetrics(fixture.text)), {
+      assert.deepEqual(buildScoresV1(collectMetrics(fixture.text)), {
         score: result.score,
         rawScore,
         adjustedScore,
@@ -90,7 +92,7 @@ test(
     for (const count of [20, 80, 149, 150, 240]) {
       const metrics = { ...base, ws: Array(count).fill("wort") };
       for (const repetition of [0, 0.025, 0.025001]) {
-        const result = buildScores({ ...metrics, triRepeat: repetition });
+        const result = buildScoresV1({ ...metrics, triRepeat: repetition });
         const part = result.scoreParts.find(
           /** Identify the repetition rule in the score breakdown.
            * @param {object} item Score contribution.

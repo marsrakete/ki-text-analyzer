@@ -20,6 +20,8 @@ export function basisSummary(result, basis) {
   const count = result.ws.length;
   if (!count)
     return "Keine Wörter erkannt. Der angezeigte Zahlenwert ist sprachlich nicht interpretierbar.";
+  if (count < 50)
+    return "Unter 50 Wörtern bleibt der Index bei 50. Die Einzelmerkmale sind weiterhin sichtbar.";
   if (count < 80)
     return "Sehr kurze Textprobe. Einzelne Wendungen haben viel Gewicht. Der Score übernimmt nur 45 % der Abweichung vom Ausgangswert 50.";
   if (count < 150)
@@ -37,6 +39,7 @@ export function basisSummary(result, basis) {
  * @param {object} result Scoring output.
  * @returns {string} Score calculation. */
 export function scorePath(result) {
+  if (result.ws.length < 50) return "Zu wenig Text für Score V2 · neutraler Platzhalter 50/100";
   const number = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 2 });
   const steps = [
     "Start bei 50",

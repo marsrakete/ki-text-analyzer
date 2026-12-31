@@ -81,7 +81,7 @@ export const messages = {
   scoreExplanation:
     "Der Score beschreibt die Auffälligkeit sprachlicher Muster und dient als heuristischer KI-Indikator. Er ist kein Wahrscheinlichkeitswert. Ein Ergebnis von {0}/100 bedeutet also nicht, dass der Text mit {0} % Wahrscheinlichkeit von einer KI stammt.",
   scoreOrigin:
-    "Die Berechnung beginnt bei 50 Punkten als neutralem Ausgangswert. Auffällige Merkmale erhöhen oder senken diesen Wert. Bei kurzen Texten werden die Ausschläge anschließend wieder in Richtung 50 abgeschwächt.",
+    "Score V2 vergleicht fünf Merkmale mit den Mittelwerten von 78 historischen Texten und ihren 156 KI-Umschreibungen. Die Tabelle zeigt die gewichteten Abweichungen ab 50 Punkten. Bei 50 bis 149 Wörtern werden die Ausschläge gedämpft. Unter 50 Wörtern ist die 50 ein Platzhalter. Für frei erzeugte Texte ist die Aussagekraft noch offen.",
   interpretationLabel: "Interpretation dieses Textes:",
   interpretationHuman:
     "Der Text zeigt derzeit mehr Merkmale, die gegen einen stark geglätteten KI-Stil sprechen.",
@@ -90,7 +90,7 @@ export const messages = {
   interpretationAi:
     "Mehrere statistische und stilistische Merkmale passen zu typischen KI-Textmustern, sind aber auch bei menschlichen Texten möglich.",
   interpretationStrong:
-    "Mehrere starke Heuristiken zeigen in dieselbe Richtung. Auch dieser Wert bleibt jedoch ein Indikator und kein Herkunftsnachweis.",
+    "Der Text ähnelt in der Gesamtwertung stark den untersuchten KI-Umschreibungen. Auch dieser Wert bleibt jedoch ein Indikator und kein Herkunftsnachweis.",
   scoreUp: "KI-Indikator steigt",
   scoreDown: "KI-Indikator sinkt",
   scoreNeutral: "Ausgangspunkt",

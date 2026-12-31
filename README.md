@@ -14,7 +14,7 @@ Du fügst einen Text ein und erhältst eine Auswertung mit verständlichen Erlä
 - **Rhythmus und Struktur:** Wie ähnlich die Sätze aufgebaut sind und wie gleichmäßig sich der Text liest.
 - **Wiederholungen:** Häufige Wörter, wiederkehrende Wortfolgen und typische Übergangsformulierungen.
 - **Unsichtbare Zeichen:** Versteckte oder auffällige Unicode-Zeichen werden gefunden und im Text sichtbar gemacht.
-- **Auffälligkeit sprachlicher Muster:** Ein Score von 0 bis 100 fasst ausgewählte Merkmale als KI-Indikator zusammen. Die Auswertung erklärt, welche Merkmale den Wert erhöhen oder senken.
+- **Auffälligkeit sprachlicher Muster:** [Score V2](SCORE-V2.md) fasst fünf gewichtete Merkmale zu einem Musterwert zusammen. Die Auswertung erklärt, welche Merkmale den Wert erhöhen oder senken.
 - **Aussagekraft:** Die Seite ordnet ein, wie viel Text und wie viele Merkmalsgruppen für die Analyse zur Verfügung stehen.
 - **SynthID-Referenzprüfung:** Bei jeder Analyse prüfen GPT‑2 und Gemma automatisch auf ein Wasserzeichensignal der öffentlichen Referenzkonfiguration. Eine Positivdemo zeigt, wie ein passendes Signal aussieht.
 
